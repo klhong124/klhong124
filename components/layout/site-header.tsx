@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { href: "/#work", label: "Work" },
   { href: "/#experience", label: "Experience" },
   { href: "/#contact", label: "Contact" },
-  { href: "/skills", label: "Skills" },
 ] as const;
 
 /**
@@ -74,7 +73,7 @@ export function SiteHeader() {
           / ryankwan.dev
           </Link>
 
-          {/* Links, the Showcase button and (on mobile) the burger all sit
+          {/* Links, the AI skills button and (on mobile) the burger all sit
               together on the right. */}
           <div className="flex items-center gap-6">
             {/* Anchors point at real sections. "Systems" previously linked to
@@ -98,11 +97,11 @@ export function SiteHeader() {
               {/* field={0}: the default magnetic padding would make the header
                   32px taller. */}
               <MagneticButton
-                href="/showcase"
+                href="/skills"
                 field={0}
                 className="rounded-xl border border-accent/50 bg-accent/20 px-4 text-fg hover:border-accent hover:bg-accent/30"
               >
-                Showcase
+                AI skills
               </MagneticButton>
 
               <button

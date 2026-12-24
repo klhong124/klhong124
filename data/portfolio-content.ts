@@ -409,7 +409,7 @@ const content = {
         "Accepting that some effects I liked were not worth their cost on a mid-range Android.",
       ],
       links: [
-        { label: "Browse the showcase", href: "https://ryankwan.dev/showcase" },
+        { label: "Browse the showcase", href: "https://ryankwan.dev/skills#showcase" },
         { label: "Source on GitHub", href: "https://github.com/klhong124" },
       ],
     },

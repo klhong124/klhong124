@@ -13,9 +13,16 @@ import {
   type SceneProps,
 } from "./component-scenes";
 import { usePreviewsPaused } from "./preview-playback";
-import { SkillsMergerScene, SkillsReminderScene, TicketToReviewScene, VaultMemoryScene } from "./workflow-scenes";
+import {
+  BreadcrumbTrailsScene,
+  SkillsMergerScene,
+  SkillsReminderScene,
+  TicketToReviewScene,
+  ToastStackScene,
+  VaultMemoryScene,
+} from "./workflow-scenes";
 
-/** One live preview per skill. The skills test fails when one is missing. */
+/** One live preview per page. The skills test fails when one is missing. */
 export const scenes: Record<string, ComponentType<SceneProps>> = {
   "vault-memory": VaultMemoryScene,
   "ticket-to-review": TicketToReviewScene,
@@ -26,6 +33,8 @@ export const scenes: Record<string, ComponentType<SceneProps>> = {
   "magnetic-button": MagneticButtonScene,
   "spotlight-card": SpotlightCardScene,
   odometer: OdometerScene,
+  "toast-stack": ToastStackScene,
+  "breadcrumb-trails": BreadcrumbTrailsScene,
 };
 
 /**

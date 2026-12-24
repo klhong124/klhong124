@@ -6,8 +6,10 @@ import { describe, expect, it } from "vitest";
 import { GET, generateStaticParams } from "@/app/skills/[name]/[file]/route";
 import { scenes } from "@/components/skills/skill-cover";
 import { readSkillFiles } from "@/lib/skill-files";
-import { getShowcaseItem } from "./showcase";
-import { recommendedSkills, skills, workflowSkills } from "./skills";
+import { generateStaticParams as pageParams } from "@/app/skills/[name]/page";
+import nextConfig from "@/next.config.mjs";
+import { getShowcaseItem, showcaseItems } from "./showcase";
+import { recommendedSkills, skillPages, skills, workflowSkills } from "./skills";
 
 const names = skills.map(({ name }) => name);
 const read = (...file: string[]) => readFileSync(path.join(process.cwd(), ...file), "utf8");
@@ -34,7 +36,7 @@ describe("skills", () => {
    */
   it("hands out the same components the Showcase runs", () => {
     const components = names.filter((name) => getShowcaseItem(name));
-    expect([...workflowSkills, ...components]).toEqual(names);
+    expect([...workflowSkills.map(({ name }) => name), ...components]).toEqual(names);
     for (const name of components) {
       const same =
         read("content/skills", name, "assets", `${name}.tsx`) === read("components/showcase/items", `${name}.tsx`);
@@ -42,8 +44,20 @@ describe("skills", () => {
     }
   });
 
-  it("has a live preview for every skill, and no orphan previews", () => {
-    expect(Object.keys(scenes).sort()).toEqual([...names].sort());
+  it("gives every skill and every Showcase component one page", () => {
+    const expected = new Set([...names, ...showcaseItems.map(({ slug }) => slug)]);
+    expect([...skillPages].sort()).toEqual([...expected].sort());
+    expect(pageParams().map(({ name }) => name)).toEqual(skillPages);
+  });
+
+  it("has a live preview for every page, and no orphan previews", () => {
+    expect(Object.keys(scenes).sort()).toEqual([...skillPages].sort());
+  });
+
+  it("sends the old Showcase addresses to the skills pages", async () => {
+    const redirects = await nextConfig.redirects!();
+    expect(redirects).toContainEqual({ source: "/showcase", destination: "/skills#showcase", permanent: true });
+    expect(redirects).toContainEqual({ source: "/showcase/:slug", destination: "/skills/:slug", permanent: true });
   });
 
   it("links recommended skills at a fixed version, credits them and holds no copy", () => {

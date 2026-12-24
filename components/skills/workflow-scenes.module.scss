@@ -218,3 +218,80 @@
   53% { transform: scale(1.05); opacity: 1; }
   58%, 100% { transform: none; opacity: 1; }
 }
+
+/* toast-stack: each toast rises into place and sends the ones before it a step back. */
+
+.toast0, .toast1, .toast2 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.toast0 {
+  transform: translateY(-32px) scale(0.84);
+  animation-name: toast0;
+}
+
+.toast1 {
+  transform: translateY(-16px) scale(0.92);
+  animation-name: toast1;
+}
+
+.toast2 {
+  animation-name: toast2;
+}
+
+@keyframes toast0 {
+  0%, 6% { transform: translateY(-32px) scale(0.84); opacity: 1; }
+  10% { transform: translateY(-32px) scale(0.84); opacity: 0; }
+  10.01%, 14% { transform: translateY(40px); opacity: 0; }
+  21%, 34% { transform: none; opacity: 1; }
+  41%, 54% { transform: translateY(-16px) scale(0.92); }
+  61%, 100% { transform: translateY(-32px) scale(0.84); opacity: 1; }
+}
+
+@keyframes toast1 {
+  0%, 6% { transform: translateY(-16px) scale(0.92); opacity: 1; }
+  10% { transform: translateY(-16px) scale(0.92); opacity: 0; }
+  10.01%, 34% { transform: translateY(40px); opacity: 0; }
+  41%, 54% { transform: none; opacity: 1; }
+  61%, 100% { transform: translateY(-16px) scale(0.92); opacity: 1; }
+}
+
+@keyframes toast2 {
+  0%, 6% { transform: none; opacity: 1; }
+  10% { transform: none; opacity: 0; }
+  10.01%, 54% { transform: translateY(40px); opacity: 0; }
+  61%, 100% { transform: none; opacity: 1; }
+}
+
+/* breadcrumb-trails: the pointer arrives, presses the fold, and the hidden levels drop down. */
+
+.menu {
+  transform-origin: top left;
+  animation-name: menu;
+}
+
+.unfolded {
+  animation-name: unfolded;
+}
+
+.press {
+  animation-name: press;
+}
+
+@keyframes menu {
+  0%, 6%, 48%, 100% { transform: none; opacity: 1; }
+  10% { transform: none; opacity: 0; }
+  10.01%, 42% { transform: scale(0.9); opacity: 0; }
+}
+
+@keyframes unfolded {
+  0%, 6%, 42%, 100% { opacity: 1; }
+  10%, 38% { opacity: 0; }
+}
+
+@keyframes press {
+  0%, 6%, 34%, 44%, 100% { transform: none; }
+  14%, 20% { transform: translate(120px, 80px); }
+  39% { transform: translate(1px, 2px) scale(0.86); }
+}

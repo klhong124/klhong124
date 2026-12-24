@@ -1,9 +1,9 @@
 import type { ResolvedMetadata } from "next";
 import { describe, expect, it } from "vitest";
-import { generateMetadata as showcaseMetadata } from "@/app/showcase/[slug]/page";
+import { generateMetadata as skillMetadata } from "@/app/skills/[name]/page";
 import { generateMetadata as workMetadata } from "@/app/work/[slug]/page";
 import { getPublishedCaseStudySlugs } from "@/data/portfolio-content";
-import { showcaseItems } from "@/data/showcase";
+import { skillPages } from "@/data/skills";
 
 const images = [{ url: "https://ryankwan.dev/opengraph-image", width: 1200, height: 630 }];
 
@@ -33,11 +33,11 @@ const pages = [
     type: "article",
     generateMetadata: workMetadata,
   })),
-  ...showcaseItems.map(({ slug }) => ({
+  ...skillPages.map((slug) => ({
     slug,
-    path: `/showcase/${slug}`,
+    path: `/skills/${slug}`,
     type: "website",
-    generateMetadata: showcaseMetadata,
+    generateMetadata: skillMetadata,
   })),
 ];
 
@@ -51,7 +51,7 @@ describe("share cards", () => {
     "gives $path the site's image with its own title, description and address",
     async ({ slug, path, type, generateMetadata }) => {
       const { title, description, alternates, openGraph, twitter } = await generateMetadata(
-        { params: Promise.resolve({ slug }) },
+        { params: Promise.resolve({ slug, name: slug }) },
         Promise.resolve(site),
       );
       const words = { title: `${title} | Ryan Kwan`, description };
