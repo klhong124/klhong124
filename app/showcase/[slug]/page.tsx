@@ -6,6 +6,7 @@ import { Pills } from "@/components/ui/pills";
 import { CopyMenu, Playground } from "@/components/showcase/playground";
 import { ShowcaseDrawer } from "@/components/showcase/showcase-nav";
 import { getShowcaseItem, showcaseItems, showcaseLinks } from "@/data/showcase";
+import { workflowSkills } from "@/data/skills";
 
 export function generateStaticParams() {
   return showcaseItems.map(({ slug }) => ({ slug }));
@@ -51,7 +52,7 @@ export default async function ShowcaseItemPage({ params }: { params: Promise<{ s
     <article className="scroll-mt-24">
       <header>
         <div className="flex items-center gap-3">
-          <ShowcaseDrawer items={showcaseLinks} />
+          <ShowcaseDrawer skills={workflowSkills} items={showcaseLinks} />
           <h1 className="min-w-0 flex-1 text-balance text-fluid-3xl font-semibold text-fg">{item.title}</h1>
           <CopyMenu prompt={item.prompt} source={source} />
         </div>

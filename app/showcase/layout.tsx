@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ShowcaseNav } from "@/components/showcase/showcase-nav";
 import { showcaseLinks } from "@/data/showcase";
+import { workflowSkills } from "@/data/skills";
 
 export const metadata: Metadata = {
   title: "Showcase",
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Header on top, then the library list on the left and the selected item on the
- * right. Below `md` the list is hidden here and opens as a drawer from the
+ * Header on top, then the skills and the library on the left and the selected item
+ * on the right. Below `md` the lists are hidden here and open as a drawer from the
  * button beside each item's title.
  */
 export default function ShowcaseLayout({ children }: { children: React.ReactNode }) {
@@ -20,7 +21,7 @@ export default function ShowcaseLayout({ children }: { children: React.ReactNode
     <>
       <SiteHeader />
       <div className="section-wrap grid grid-cols-[minmax(0,1fr)] gap-8 py-10 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-12 md:py-16">
-        <ShowcaseNav items={showcaseLinks} />
+        <ShowcaseNav skills={workflowSkills} items={showcaseLinks} />
         <div className="min-w-0">{children}</div>
       </div>
     </>
