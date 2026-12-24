@@ -24,7 +24,7 @@ const initialValues = (controls: Control[]): Values =>
 /**
  * Preview / Code / Prompt tabs, plus a props panel beside the preview that
  * drives the demo live. Copying the prompt or code lives in `CopyMenu`, next to
- * the item's title.
+ * the section's heading.
  *
  * Tabs follow the WAI-ARIA pattern: one tab stop, arrow keys move and select.
  * Switching away from Preview unmounts the demo, which also stops its
@@ -77,7 +77,7 @@ export function Playground({ slug, source, fileName, prompt, className }: Playgr
 
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={tabId(tab)}>
         {tab === "Preview" && (
-          <div className="grid lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_17rem]">
             <div className="flex min-h-[26rem] items-center justify-center p-6 md:p-10">
               {demo.render(values, set)}
             </div>
@@ -86,9 +86,9 @@ export function Playground({ slug, source, fileName, prompt, className }: Playgr
               className="border-t border-white/10 p-4 lg:border-l lg:border-t-0"
             >
               <div className="flex items-center justify-between gap-2">
-                <h2 id={`${id}-props`} className="text-sm uppercase tracking-[0.14em] text-muted">
+                <h3 id={`${id}-props`} className="text-sm uppercase tracking-[0.14em] text-muted">
                   Props
-                </h2>
+                </h3>
                 <button
                   type="button"
                   onClick={() => setValues(initialValues(demo.controls))}

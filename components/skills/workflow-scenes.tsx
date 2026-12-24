@@ -5,7 +5,9 @@ import type { SceneProps } from "./component-scenes";
 import styles from "./workflow-scenes.module.scss";
 
 /**
- * Drawn scenes for the skills that have no component to run.
+ * Drawn scenes for the skills that have no component to run, and for the two
+ * components that can't run in a cover: every toast lands in one shared stack,
+ * and a breadcrumb trail describes its links to search engines.
  *
  * What is drawn here is the finished picture. The stylesheet plays how it came
  * about, and leaves the picture alone while the scene is paused, off screen or
@@ -187,6 +189,78 @@ export function SkillsMergerScene({ playing }: SceneProps) {
         </text>
         <Bar x={102} y={97} width={116} className="fill-white/35" />
         <Bar x={102} y={106} width={78} className="fill-white/20" />
+      </g>
+    </Scene>
+  );
+}
+
+const TOASTS = [
+  { text: "Comment posted", styles: styles.toast0 },
+  { text: "Invite sent", styles: styles.toast1 },
+  { text: "File deleted", styles: styles.toast2 },
+];
+
+/** Three toasts arrive. Each one pushes the others back. */
+export function ToastStackScene({ playing }: SceneProps) {
+  return (
+    <Scene playing={playing}>
+      {TOASTS.map(({ text, styles: arrival }) => (
+        <g key={text} className={arrival}>
+          <rect x={48} y={82} width={224} height={50} rx={12} className="fill-[#1b1b21] stroke-white/20" />
+          <Tick x={71} y={107} className="" />
+          <text x={88} y={111.4} className="fill-fg text-[12.5px] font-medium">
+            {text}
+          </text>
+          <rect x={214} y={95} width={46} height={24} rx={12} className="fill-white/10" />
+          <text x={237} y={110.6} textAnchor="middle" className="fill-fg text-[10.5px]">
+            Undo
+          </text>
+        </g>
+      ))}
+    </Scene>
+  );
+}
+
+/** The middle of a long trail is folded away. One press brings it back. */
+export function BreadcrumbTrailsScene({ playing }: SceneProps) {
+  return (
+    <Scene playing={playing}>
+      <rect x={22} y={24} width={276} height={132} rx={11} className="fill-white/[0.03] stroke-white/10" />
+      <g className="text-[12.5px]">
+        <text x={38} y={54} className="fill-muted">
+          Studio
+        </text>
+        <rect x={95} y={39} width={26} height={22} rx={6} className="fill-white/[0.08]" />
+        <rect x={95} y={39} width={26} height={22} rx={6} className={cn("fill-accent/30 stroke-accent", styles.unfolded)} />
+        <text x={108} y={52} textAnchor="middle" className="fill-fg font-semibold">
+          …
+        </text>
+        <text x={137} y={54} className="fill-muted">
+          Drawings
+        </text>
+        <text x={208} y={54} className="fill-fg font-medium">
+          Ground floor
+        </text>
+        {[84, 126, 197].map((x) => (
+          <path key={x} d={`M${x} 55l4-10`} strokeWidth={1.3} strokeLinecap="round" className="stroke-white/25" />
+        ))}
+      </g>
+      <Bar x={38} y={82} width={220} />
+      <Bar x={38} y={96} width={244} className="fill-white/10" />
+      <Bar x={38} y={109} width={206} className="fill-white/10" />
+      <Bar x={38} y={122} width={232} className="fill-white/10" />
+      <g className={styles.menu}>
+        <rect x={95} y={67} width={112} height={62} rx={9} className="fill-[#1b1b21] stroke-white/20" />
+        <rect x={100} y={72} width={102} height={25} rx={6} className="fill-white/[0.07]" />
+        <text x={109} y={88.8} className="fill-fg text-[12px]">
+          Clients
+        </text>
+        <text x={109} y={114.5} className="fill-fg text-[12px]">
+          Kyoto House
+        </text>
+      </g>
+      <g className={styles.press}>
+        <MousePointer2 x={106} y={49} width={21} height={21} strokeWidth={1.5} className="fill-white text-black" />
       </g>
     </Scene>
   );

@@ -613,7 +613,7 @@ function BreadcrumbDemo({
                 : undefined
             }
           />
-          <h2 className="mt-4 truncate px-1.5 font-display text-2xl font-semibold text-white">{current}</h2>
+          <p className="mt-4 truncate px-1.5 font-display text-2xl font-semibold text-white">{current}</p>
           <p className="mt-2 px-1.5 text-sm text-white/50">
             Narrow the trail to fold the middle. Open … or a separator to jump.
           </p>

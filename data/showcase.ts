@@ -12,8 +12,8 @@ export type ShowcaseItem = {
 };
 
 /**
- * The showcase library. Order here is the order of the list; the first item is
- * where `/showcase` lands.
+ * The Showcase components. Order here is the order of the Showcase section on
+ * `/skills`, and each one has a playground on `/skills/<slug>`.
  *
  * Each item's source lives at `components/showcase/items/<slug>.tsx` and is
  * self-contained (no `@/` imports), so "Copy code" hands over one file that
@@ -222,6 +222,3 @@ Details:
 ];
 
 export const getShowcaseItem = (slug: string) => showcaseItems.find((item) => item.slug === slug);
-
-/** Just what the list needs, so the prompts stay out of the client bundle. */
-export const showcaseLinks = showcaseItems.map(({ slug, title }) => ({ slug, title }));
