@@ -13,6 +13,7 @@ import {
   type SceneProps,
 } from "./component-scenes";
 import { usePreviewsPaused } from "./preview-playback";
+import { HolidayModeScene } from "./holiday-mode-scene";
 import { PrettyReportScene } from "./pretty-report-scene";
 import {
   BreadcrumbTrailsScene,
@@ -28,6 +29,7 @@ export const scenes: Record<string, ComponentType<SceneProps>> = {
   "vault-memory": VaultMemoryScene,
   "ticket-to-review": TicketToReviewScene,
   "pretty-report": PrettyReportScene,
+  "holiday-mode": HolidayModeScene,
   "skills-reminder": SkillsReminderScene,
   "skills-merger": SkillsMergerScene,
   "glyph-field": GlyphFieldScene,

@@ -1,0 +1,115 @@
+/* Holiday-mode cover: a dark terminal, pinned and bled off the foot of the 16:9 stage. */
+
+.hm-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.hm-scene .ss-fit {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.hm-scene .ss-stage {
+  overflow: hidden;
+  background: rgb(var(--surface));
+  --gutter: 36px;
+  --ss-mono: "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+}
+
+.hm-window {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  width: calc(100% - var(--gutter) * 2);
+  height: calc(100% - var(--gutter) + 78px);
+  --ss-term-path: #8b7cc9;
+  --ss-term-sigil: #a78bfa;
+  --ss-term-ok: #a78bfa;
+}
+
+.hm-body {
+  gap: 8px;
+  padding: 8px 18px 28px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.hm-report {
+  display: flex;
+  flex-direction: column;
+  color: #d7d7de;
+}
+
+.hm-line {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1ch;
+  min-height: 1.55em;
+  white-space: pre;
+}
+
+.hm-line[data-cols="kv"] {
+  grid-template-columns: 3ch 8.2ch minmax(0, 1fr);
+}
+
+.hm-prefix,
+.hm-label {
+  color: #7a7a84;
+}
+
+.hm-line[data-tone="ticket"] .hm-value,
+.hm-line[data-tone="next"] .hm-value {
+  color: #c4b5fd;
+}
+
+.hm-line[data-tone="ticket"] .hm-prefix,
+.hm-line[data-tone="next"] .hm-prefix {
+  color: #8b7cc9;
+}
+
+.hm-mark {
+  display: inline-block;
+  width: 1.4ch;
+  color: #7a7a84;
+}
+
+.hm-mark[data-state="pass"],
+.hm-line[data-tone="ticket"] .hm-mark {
+  color: #a78bfa;
+}
+
+.hm-check {
+  color: #ececf1;
+}
+
+.hm-dot,
+.hm-pending {
+  color: #7a7a84;
+}
+
+.hm-scene .ss-stage[data-layout="compact"] {
+  --gutter: 16px;
+}
+
+.hm-scene .ss-stage[data-layout="compact"] .hm-window {
+  height: calc(100% - var(--gutter) + 46px);
+}
+
+.hm-scene .ss-stage[data-layout="compact"] .hm-body {
+  gap: 4px;
+  padding: 6px 14px 22px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hm-scene .ss-stage[data-layout="compact"] .hm-line {
+  grid-template-columns: 3ch minmax(0, 1fr);
+  min-height: 1.45em;
+}
+
+.hm-scene .ss-stage[data-layout="compact"] .hm-line[data-cols="kv"] {
+  grid-template-columns: 3ch 7.4ch minmax(0, 1fr);
+}
