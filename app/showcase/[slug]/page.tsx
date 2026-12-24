@@ -6,6 +6,7 @@ import { Pills } from "@/components/ui/pills";
 import { CopyMenu, Playground } from "@/components/showcase/playground";
 import { ShowcaseDrawer } from "@/components/showcase/showcase-nav";
 import { getShowcaseItem, showcaseItems, showcaseLinks } from "@/data/showcase";
+import { workflowSkills } from "@/data/skills";
 
 export function generateStaticParams() {
   return showcaseItems.map(({ slug }) => ({ slug }));
@@ -51,11 +52,26 @@ export default async function ShowcaseItemPage({ params }: { params: Promise<{ s
     <article className="scroll-mt-24">
       <header>
         <div className="flex items-center gap-3">
-          <ShowcaseDrawer items={showcaseLinks} />
+          <ShowcaseDrawer skills={workflowSkills} items={showcaseLinks} />
           <h1 className="min-w-0 flex-1 text-balance text-fluid-3xl font-semibold text-fg">{item.title}</h1>
           <CopyMenu prompt={item.prompt} source={source} />
         </div>
         <p className="mt-3 max-w-prose text-pretty text-fluid-lg text-muted">{item.summary}</p>
+        {item.credit && (
+          <p className="mt-3 text-fluid-sm text-muted">
+            Based on{" "}
+            <a
+              href={item.credit.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-fg underline decoration-accent/60 underline-offset-4 transition-colors hover:decoration-accent"
+            >
+              {item.credit.work}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>{" "}
+            by {item.credit.author}, under the {item.credit.licence} licence.
+          </p>
+        )}
         <Pills className="mt-5" items={item.deps} label={`Dependencies for ${item.title}`} />
       </header>
 

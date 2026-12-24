@@ -10,6 +10,8 @@ const config: Config = {
     "./ui/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./content/**/*.{md,mdx}",
+    // Instructions for AI agents, not markup: ordinary words in them would turn into classes.
+    "!./content/skills/**",
     "./mdx-components.tsx",
     "./hooks/**/*.{js,ts,jsx,tsx,mdx}",
     "./lib/**/*.{js,ts,jsx,tsx,mdx}",

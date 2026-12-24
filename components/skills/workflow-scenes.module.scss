@@ -1,0 +1,220 @@
+/* How the drawn scenes come about. All parts of a scene share one loop, so they
+   stay in step: it opens on the finished picture, clears it, and builds it again.
+   Two stops a hair apart (10% and 10.01%) put a part back unseen, while it is gone. */
+
+.playing * {
+  animation-duration: 8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  transform-box: fill-box;
+}
+
+.scene:not(.playing) * {
+  animation: none;
+}
+
+/* vault-memory: the note is written line by line, then linked to one note after another. */
+
+@for $i from 0 through 2 {
+  $start: 14% + $i * 5%;
+
+  .line#{$i} {
+    transform-origin: left;
+    animation-name: line#{$i};
+  }
+
+  @keyframes line#{$i} {
+    0%, 6%, #{$start + 7%}, 100% { transform: none; opacity: 1; }
+    10% { transform: none; opacity: 0; }
+    10.01%, #{$start} { transform: scaleX(0); opacity: 1; }
+  }
+}
+
+.wikilink {
+  animation-name: wikilink;
+}
+
+@keyframes wikilink {
+  0%, 6%, 36%, 100% { opacity: 1; }
+  10%, 32% { opacity: 0; }
+}
+
+@for $i from 0 through 3 {
+  $start: 38% + $i * 6%;
+
+  .link#{$i} {
+    stroke-dasharray: 1;
+    animation-name: link#{$i};
+  }
+
+  .note#{$i} {
+    animation-name: note#{$i};
+  }
+
+  @keyframes link#{$i} {
+    0%, 6%, #{$start + 8%}, 100% { stroke-dashoffset: 0; opacity: 1; }
+    10% { stroke-dashoffset: 0; opacity: 0; }
+    10.01%, #{$start} { stroke-dashoffset: 1; opacity: 0; }
+    #{$start + 0.01%} { stroke-dashoffset: 1; opacity: 1; }
+  }
+
+  @keyframes note#{$i} {
+    0%, 6%, #{$start + 11%}, 100% { opacity: 1; }
+    10%, #{$start + 6%} { opacity: 0; }
+  }
+}
+
+/* ticket-to-review: the ticket is drawn in the first column and rests in the last. */
+
+.ticket {
+  transform: translateX(198px);
+  animation-name: ticket;
+}
+
+.progress {
+  transform-origin: left;
+  animation-name: progress;
+}
+
+.passed {
+  transform-origin: center;
+  animation-name: passed;
+}
+
+@keyframes ticket {
+  0%, 6% { transform: translateX(198px); opacity: 1; }
+  10% { transform: translateX(198px); opacity: 0; }
+  10.01% { transform: none; opacity: 0; }
+  16%, 24% { transform: none; opacity: 1; }
+  32%, 56% { transform: translateX(99px); }
+  64%, 100% { transform: translateX(198px); opacity: 1; }
+}
+
+@keyframes progress {
+  0%, 10%, 54%, 100% { transform: none; }
+  10.01%, 33% { transform: scaleX(0); }
+}
+
+@keyframes passed {
+  0%, 10%, 72%, 100% { transform: none; }
+  10.01%, 65% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+}
+
+/* skills-reminder: a request is typed, the skill offers itself, and Yes is pressed. */
+
+.typed {
+  animation-name: typed;
+}
+
+.untyped {
+  transform: scaleX(0);
+  transform-origin: right;
+  animation-name: untyped;
+}
+
+.offer {
+  animation-name: offer;
+}
+
+.yes {
+  transform-origin: center;
+  animation-name: yes;
+}
+
+.accepted {
+  transform-origin: center;
+  animation-name: accepted;
+}
+
+.cursor {
+  opacity: 0;
+  animation-name: cursor;
+}
+
+@keyframes typed {
+  0%, 6%, 10.01%, 100% { opacity: 1; }
+  10% { opacity: 0; }
+}
+
+@keyframes untyped {
+  0%, 10%, 32%, 100% { transform: scaleX(0); }
+  10.01%, 14% { transform: none; animation-timing-function: steps(21); }
+}
+
+@keyframes offer {
+  0%, 6% { transform: none; opacity: 1; }
+  10% { transform: none; opacity: 0; }
+  10.01%, 37% { transform: translateY(12px); opacity: 0; }
+  44%, 100% { transform: none; opacity: 1; }
+}
+
+@keyframes cursor {
+  0%, 47% { transform: translate(150px, 26px); opacity: 0; }
+  51% { transform: translate(150px, 26px); opacity: 1; }
+  62%, 71% { transform: none; opacity: 1; }
+  77%, 100% { transform: none; opacity: 0; }
+}
+
+@keyframes yes {
+  0%, 63%, 68%, 100% { transform: none; }
+  65% { transform: scale(0.9); }
+}
+
+@keyframes accepted {
+  0%, 10%, 74%, 100% { transform: none; }
+  10.01%, 67% { transform: scale(0); }
+  72% { transform: scale(1.2); }
+}
+
+/* skills-merger: two tiles light up in their own slots, meet, and become one skill. */
+
+.others {
+  opacity: 0.5;
+  animation-name: others;
+}
+
+.first,
+.second {
+  opacity: 0;
+}
+
+.first {
+  animation-name: first;
+}
+
+.second {
+  animation-name: second;
+}
+
+.merged {
+  transform-origin: center;
+  animation-name: merged;
+}
+
+@keyframes others {
+  0%, 6%, 46%, 100% { opacity: 0.5; }
+  14%, 32% { opacity: 1; }
+}
+
+@keyframes first {
+  0%, 6% { transform: none; opacity: 0; }
+  14%, 32% { transform: none; opacity: 1; }
+  47%, 50% { transform: translate(24px, 41px); opacity: 1; }
+  54%, 100% { transform: translate(24px, 41px); opacity: 0; }
+}
+
+@keyframes second {
+  0%, 6% { transform: none; opacity: 0; }
+  14%, 32% { transform: none; opacity: 1; }
+  47%, 50% { transform: translate(-24px, -41px); opacity: 1; }
+  54%, 100% { transform: translate(-24px, -41px); opacity: 0; }
+}
+
+@keyframes merged {
+  0%, 6% { transform: none; opacity: 1; }
+  10% { transform: none; opacity: 0; }
+  10.01%, 47% { transform: scale(0.8); opacity: 0; }
+  53% { transform: scale(1.05); opacity: 1; }
+  58%, 100% { transform: none; opacity: 1; }
+}

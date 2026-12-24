@@ -1,0 +1,3 @@
+interface:
+  display_name: "Glyph Field"
+  short_description: "A flickering field of glyphs that decodes a hidden logo or word around your cursor."

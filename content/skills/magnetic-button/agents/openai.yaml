@@ -1,0 +1,3 @@
+interface:
+  display_name: "Magnetic Button"
+  short_description: "A pill that leans toward the cursor on a spring, with a label that travels further for depth."
