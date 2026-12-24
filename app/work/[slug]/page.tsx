@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getCaseStudy, getPublishedCaseStudySlugs } from "@/data/portfolio-content";
 import type { CaseStudy } from "@/lib/content/schema";
+import { shareCard } from "@/lib/share-card";
 import { CoverImage } from "@/components/ui/cover-image";
 import { ExternalLinkList } from "@/components/ui/external-link-list";
 import { Pills } from "@/components/ui/pills";
@@ -28,24 +29,27 @@ export function generateStaticParams() {
   return getPublishedCaseStudySlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: { params: Promise<{ slug: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study || study.status === "draft") return {};
 
+  const canonical = `/work/${study.slug}`;
+  const card = await shareCard(parent, {
+    title: `${study.title} | Ryan Kwan`,
+    description: study.subtitle,
+    path: canonical,
+  });
+
   return {
     title: study.title,
     description: study.subtitle,
-    alternates: { canonical: `/work/${study.slug}` },
-    openGraph: {
-      title: `${study.title} | Ryan Kwan`,
-      description: study.subtitle,
-      type: "article",
-    },
+    alternates: { canonical },
+    ...card,
+    openGraph: { ...card.openGraph, type: "article" },
   };
 }
 

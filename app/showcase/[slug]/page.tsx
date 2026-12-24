@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { notFound } from "next/navigation";
@@ -7,28 +7,29 @@ import { CopyMenu, Playground } from "@/components/showcase/playground";
 import { ShowcaseDrawer } from "@/components/showcase/showcase-nav";
 import { getShowcaseItem, showcaseItems, showcaseLinks } from "@/data/showcase";
 import { workflowSkills } from "@/data/skills";
+import { shareCard } from "@/lib/share-card";
 
 export function generateStaticParams() {
   return showcaseItems.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: { params: Promise<{ slug: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const item = getShowcaseItem(slug);
   if (!item) return {};
 
+  const title = `${item.title} · Showcase`;
+  const description = item.summary;
+  const canonical = `/showcase/${item.slug}`;
+
   return {
-    title: `${item.title} · Showcase`,
-    description: item.summary,
-    alternates: { canonical: `/showcase/${item.slug}` },
-    openGraph: {
-      title: `${item.title} · Showcase | Ryan Kwan`,
-      description: item.summary,
-    },
+    title,
+    description,
+    alternates: { canonical },
+    ...(await shareCard(parent, { title: `${title} | Ryan Kwan`, description, path: canonical })),
   };
 }
 
