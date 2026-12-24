@@ -56,6 +56,21 @@ export default async function ShowcaseItemPage({ params }: { params: Promise<{ s
           <CopyMenu prompt={item.prompt} source={source} />
         </div>
         <p className="mt-3 max-w-prose text-pretty text-fluid-lg text-muted">{item.summary}</p>
+        {item.credit && (
+          <p className="mt-3 text-fluid-sm text-muted">
+            Based on{" "}
+            <a
+              href={item.credit.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-fg underline decoration-accent/60 underline-offset-4 transition-colors hover:decoration-accent"
+            >
+              {item.credit.work}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>{" "}
+            by {item.credit.author}, under the {item.credit.licence} licence.
+          </p>
+        )}
         <Pills className="mt-5" items={item.deps} label={`Dependencies for ${item.title}`} />
       </header>
 

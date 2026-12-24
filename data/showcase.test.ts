@@ -58,6 +58,16 @@ describe("showcase registry", () => {
     }
   });
 
+  it("opens the source of credited items with the original licence", () => {
+    // "Copy code" hands over the file alone, so the notice has to travel in it.
+    for (const { slug, credit } of showcaseItems) {
+      if (!credit) continue;
+      const notice = read(slug).split("*/")[0];
+      expect(notice, slug).toContain(`${credit.licence} License`);
+      expect(notice, slug).toMatch(new RegExp(`Copyright \\(c\\) \\d{4} ${credit.author}`));
+    }
+  });
+
   it("keeps item files self-contained", () => {
     for (const item of showcaseItems) {
       expect(read(item.slug), `${item.slug}.tsx imports from @/`).not.toMatch(/from\s+["']@\//);

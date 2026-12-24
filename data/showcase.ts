@@ -7,6 +7,8 @@ export type ShowcaseItem = {
   deps: string[];
   /** A code-free spec a visitor can paste into an AI agent to rebuild it in their own stack. */
   prompt: string;
+  /** Set when the item is based on someone else's work. Its source file then opens with their licence. */
+  credit?: { work: string; author: string; licence: string; url: string };
 };
 
 /**
@@ -121,6 +123,12 @@ Details:
     title: "Toast Stack",
     summary: "Notifications that stack behind the newest, pause while you read them, and offer Undo instead of a confirmation.",
     deps: ["react"],
+    credit: {
+      work: "the toast-stack skill",
+      author: "Batuhan Karasakal",
+      licence: "MIT",
+      url: "https://github.com/batuhankarasakal/Skills/tree/d8a6fce388d52d30c88a4e5844d225111c826bb8/skills/toast-stack",
+    },
     prompt: `Build a React component called Toaster, plus an imperative API (toast, toast.success, toast.error, toast.loading, promise, undoable, dismiss) for notifications that stack, pause while they are read, and change in place.
 
 Mount <Toaster /> once. It creates the stack on the client. Call the functions from event handlers. Optional props: position ("bottom-right" by default, also bottom-left, bottom-center, top-right, top-left, top-center), max (default 3), contained (pin the stack to a parent instead of the viewport).
