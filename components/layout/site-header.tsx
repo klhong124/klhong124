@@ -65,15 +65,17 @@ export function SiteHeader() {
             : "border-transparent bg-transparent",
         )}
       >
-        <div className="section-wrap flex items-center justify-between gap-4 py-3">
+        {/* Below 375px the row is tightened, or the name and the skills button
+            would each wrap onto two lines. */}
+        <div className="section-wrap flex items-center justify-between gap-4 py-3 max-[374px]:gap-2">
           <Link
             href="/"
-            className="flex min-h-11 items-center font-display text-fluid-sm tracking-[0.2em] text-fg"
+            className="flex min-h-11 items-center whitespace-nowrap font-display text-fluid-sm tracking-[0.2em] text-fg max-[374px]:tracking-[0.06em]"
           >
           / ryankwan.dev
           </Link>
 
-          {/* Links, the AI skills button and (on mobile) the burger all sit
+          {/* Links, the skills button and (on mobile) the burger all sit
               together on the right. */}
           <div className="flex items-center gap-6">
             {/* Anchors point at real sections. "Systems" previously linked to
@@ -99,9 +101,9 @@ export function SiteHeader() {
               <MagneticButton
                 href="/skills"
                 field={0}
-                className="rounded-xl border border-accent/50 bg-accent/20 px-4 text-fg hover:border-accent hover:bg-accent/30"
+                className="whitespace-nowrap rounded-xl border border-accent/50 bg-accent/20 px-4 text-fg max-[374px]:px-3 hover:border-accent hover:bg-accent/30"
               >
-                AI skills
+                Opensource skills
               </MagneticButton>
 
               <button
@@ -110,7 +112,7 @@ export function SiteHeader() {
                 aria-controls="mobile-nav"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 onClick={() => setMenuOpen((open) => !open)}
-                className="flex size-11 items-center justify-center rounded-md text-fg md:hidden"
+                className="flex size-11 shrink-0 items-center justify-center rounded-md text-fg max-[374px]:-mr-3 md:hidden"
               >
                 {/* Three bars that fold into a cross; only transform and opacity
                     animate, so the toggle stays on the compositor. */}
