@@ -1,0 +1,3 @@
+interface:
+  display_name: "Odometer"
+  short_description: "A mechanical-counter number: when the value changes, each digit rolls on its own to its new value."

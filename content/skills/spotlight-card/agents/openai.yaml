@@ -1,0 +1,3 @@
+interface:
+  display_name: "Spotlight Card"
+  short_description: "A card that follows its own pointer, with a soft inner glow and a border that lights up nearest the cursor."

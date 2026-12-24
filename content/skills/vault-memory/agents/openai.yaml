@@ -1,0 +1,3 @@
+interface:
+  display_name: "Vault Memory"
+  short_description: "An assistant that remembers, in notes you own."

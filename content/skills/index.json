@@ -1,0 +1,71 @@
+{
+  "about": "Written by `npm run sync:skills`. Edit the skills in klhong124/skills, not here.",
+  "commit": "37ee9cdecc1faf781e00f113bb6a5ba8a861b315",
+  "skills": [
+    {
+      "name": "vault-memory",
+      "tagline": "An assistant that remembers, in notes you own.",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "ticket-to-review",
+      "tagline": "From ticket to reviewed code, with nothing lost in chat.",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "skills-reminder",
+      "tagline": "Finds the skills you forgot you installed, and asks before using them.",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "skills-merger",
+      "tagline": "See every skill you have on one page, and merge the ones that do the same job.",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "glyph-field",
+      "tagline": "A flickering field of glyphs that decodes a hidden logo or word around your cursor.",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "ink-text",
+      "tagline": "Outlined type you paint with the cursor, leaving gradient ink that fades as you go.",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "magnetic-button",
+      "tagline": "A pill that leans toward the cursor on a spring, with a label that travels further for depth.",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "spotlight-card",
+      "tagline": "A card that follows its own pointer, with a soft inner glow and a border that lights up nearest the cursor.",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "odometer",
+      "tagline": "A mechanical-counter number: when the value changes, each digit rolls on its own to its new value.",
+      "updated": "2026-12-24"
+    }
+  ],
+  "recommended": [
+    {
+      "name": "apple-design",
+      "author": "Emil Kowalski",
+      "summary": "Interfaces that move and respond the way Apple's do: springs, gestures, depth and type",
+      "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/apple-design"
+    },
+    {
+      "name": "stageshow",
+      "author": "Benji Taylor",
+      "summary": "Product illustrations and animated demos that look like the real app",
+      "url": "https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow"
+    },
+    {
+      "name": "responsive-strategy",
+      "author": "Batuhan Karasakal",
+      "summary": "Layouts that adapt to their content instead of a list of devices",
+      "url": "https://github.com/batuhankarasakal/Skills/tree/d8a6fce388d52d30c88a4e5844d225111c826bb8/skills/responsive-strategy"
+    }
+  ]
+}
