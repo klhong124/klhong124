@@ -1,10 +1,13 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { SpotlightCard } from "@/components/showcase/items/spotlight-card";
 import { InstallBox } from "@/components/skills/install-box";
 import { PreviewToggle } from "@/components/skills/preview-playback";
 import { SkillCover } from "@/components/skills/skill-cover";
-import { installAll, recommendedSkills, skills } from "@/data/skills";
+import { SkillName } from "@/components/skills/skill-name";
+import { showcaseItems } from "@/data/showcase";
+import { getSkill, installAll, recommendedSkills, workflowSkills } from "@/data/skills";
 import { shareCard } from "@/lib/share-card";
 
 const description =
@@ -19,6 +22,24 @@ export async function generateMetadata(_props: unknown, parent: ResolvingMetadat
   };
 }
 
+/** The whole card is one link, so there is one tab stop per card. */
+function SkillCard({ name, title, tagline }: { name: string; title: ReactNode; tagline: string }) {
+  return (
+    <li>
+      <Link href={`/skills/${name}`} className="group block h-full rounded-2xl">
+        <SkillCover
+          name={name}
+          className="transition duration-300 group-hover:-translate-y-1 group-hover:border-white/25 group-hover:shadow-2xl"
+        />
+        <h3 className="mt-3 break-words font-medium text-fg">{title}</h3>
+        <p className="mt-1 text-pretty text-fluid-sm text-muted">{tagline}</p>
+      </Link>
+    </li>
+  );
+}
+
+const cardGrid = "mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-8 md:gap-y-12";
+
 export default function SkillsPage() {
   return (
     <div className="section-wrap py-10 md:py-16">
@@ -27,13 +48,13 @@ export default function SkillsPage() {
           <h1 className="font-display text-fluid-4xl font-semibold text-fg">Skills</h1>
           <p className="mt-4 max-w-prose text-pretty text-fluid-lg text-muted">
             A skill is a guide your AI coding agent reads before it does a job. These are mine: the way I work with
-            AI, and components from my Showcase.
+            AI, and the components in my Showcase.
           </p>
         </div>
         <div>
           <InstallBox install={installAll} />
           <p className="mt-3 text-fluid-sm text-muted">
-            Adds everything on this page to your project, the recommended skills too. They work in Claude Code, Codex,
+            Adds every skill on this page to your project, the recommended ones too. They work in Claude Code, Codex,
             Cursor and any other agent that reads skills.
           </p>
         </div>
@@ -46,23 +67,33 @@ export default function SkillsPage() {
           </h2>
           <PreviewToggle />
         </div>
-        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
-          {skills.map(({ name, tagline }) => (
-            <li key={name}>
-              {/* The whole card is one link, so there is one tab stop per skill. */}
-              <Link href={`/skills/${name}`} className="group block h-full rounded-2xl">
-                <SkillCover
-                  name={name}
-                  className="transition duration-300 group-hover:-translate-y-1 group-hover:border-white/25 group-hover:shadow-2xl"
-                />
-                <h3 className="mt-3 break-words font-medium text-fg">
-                  <span className="text-muted">/</span>
-                  {name}
-                </h3>
-                <p className="mt-1 text-pretty text-fluid-sm text-muted">{tagline}</p>
-              </Link>
-            </li>
+        <ul className={cardGrid}>
+          {workflowSkills.map(({ name, tagline }) => (
+            <SkillCard key={name} name={name} title={<SkillName name={name} />} tagline={tagline} />
           ))}
+        </ul>
+      </section>
+
+      <section id="showcase" aria-labelledby="showcase-heading" className="mt-20 scroll-mt-24 md:mt-28">
+        <h2 id="showcase-heading" className="text-fluid-2xl font-semibold text-fg">
+          Showcase
+        </h2>
+        <p className="mt-2 max-w-prose text-pretty text-muted">
+          Components I built, each with a playground, the code and a prompt. The ones with a slash also install as
+          skills.
+        </p>
+        <ul className={cardGrid}>
+          {showcaseItems.map(({ slug, title, summary }) => {
+            const skill = getSkill(slug);
+            return (
+              <SkillCard
+                key={slug}
+                name={slug}
+                title={skill ? <SkillName name={slug} /> : title}
+                tagline={skill?.tagline ?? summary}
+              />
+            );
+          })}
         </ul>
       </section>
 

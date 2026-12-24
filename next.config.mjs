@@ -19,6 +19,9 @@ const nextConfig = {
         return [
             // Retired case study that search engines still have indexed.
             { source: '/work/oasis-infinite', destination: '/work', permanent: true },
+            // The Showcase moved into the skills pages. Installed skills link to the old addresses.
+            { source: '/showcase', destination: '/skills#showcase', permanent: true },
+            { source: '/showcase/:slug', destination: '/skills/:slug', permanent: true },
         ];
     },
     async rewrites() {

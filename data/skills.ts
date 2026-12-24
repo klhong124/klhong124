@@ -1,5 +1,5 @@
 import library from "@/content/skills/index.json";
-import { getShowcaseItem } from "@/data/showcase";
+import { getShowcaseItem, showcaseItems } from "@/data/showcase";
 
 export type Skill = {
   name: string;
@@ -28,12 +28,13 @@ export const recommendedSkills: readonly RecommendedSkill[] = library.recommende
 
 export const getSkill = (name: string) => skills.find((skill) => skill.name === name);
 
-/**
- * Names of the skills for working with AI. The others package a Showcase
- * component of the same name, so the Showcase lists only these: its library
- * covers the rest.
- */
-export const workflowSkills = skills.map(({ name }) => name).filter((name) => !getShowcaseItem(name));
+/** The skills for working with AI. The others package a Showcase component of the same name. */
+export const workflowSkills = skills.filter(({ name }) => !getShowcaseItem(name));
+
+/** Everything with a page at `/skills/<name>`: the skills, then the Showcase components that have no skill. */
+export const skillPages: readonly string[] = [
+  ...new Set([...skills.map(({ name }) => name), ...showcaseItems.map(({ slug }) => slug)]),
+];
 
 export const installAll: Install = {
   command: `npx -y github:${REPOSITORY}`,

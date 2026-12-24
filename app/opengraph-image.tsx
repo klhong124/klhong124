@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { profile } from "@/data/portfolio-content";
 
 /**
@@ -11,6 +12,10 @@ import { profile } from "@/data/portfolio-content";
  * be rendered here. Instead we composite the pre-captured 3D tech-stack still
  * (`public/images/portfolio.png`) as the background — same icons, same look,
  * just a frozen frame under the typography.
+ *
+ * ImageResponse only makes PNGs, and the background's grain takes that to
+ * 1.3 MB. WhatsApp may leave out pictures of 600 KB or more, so the result is
+ * turned into a JPEG.
  */
 export const alt = `${profile.name} — ${profile.role}, ${profile.location}`;
 
@@ -19,13 +24,13 @@ export const size = {
   height: 630,
 };
 
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 export default async function Image() {
   const background = await readFile(join(process.cwd(), "public/og-img-bg.png"));
   const backgroundSrc = `data:image/png;base64,${background.toString("base64")}`;
 
-  return new ImageResponse(
+  const png = new ImageResponse(
     (
       <div
         style={{
@@ -126,4 +131,13 @@ export default async function Image() {
     ),
     size,
   );
+
+  // Full colour detail (4:4:4) keeps the edges of the purple text clean.
+  const jpeg = await sharp(await png.arrayBuffer())
+    .jpeg({ quality: 95, chromaSubsampling: "4:4:4" })
+    .toBuffer();
+
+  const headers = new Headers(png.headers);
+  headers.set("Content-Type", contentType);
+  return new Response(new Uint8Array(jpeg), { headers });
 }
