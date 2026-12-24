@@ -204,6 +204,24 @@ function ControlField({
           />
         </div>
       );
+    case "select":
+      return (
+        <div>
+          {label}
+          <select
+            id={id}
+            value={String(value)}
+            onChange={(event) => onChange(event.target.value)}
+            className="mt-2 min-h-11 w-full rounded-lg border border-white/15 bg-black/30 px-3 text-fluid-sm text-fg"
+          >
+            {control.options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      );
   }
 }
 

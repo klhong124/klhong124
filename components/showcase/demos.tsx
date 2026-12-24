@@ -7,6 +7,14 @@ import { InkText } from "./items/ink-text";
 import { MagneticButton } from "./items/magnetic-button";
 import { Odometer } from "./items/odometer";
 import { SpotlightCard } from "./items/spotlight-card";
+import {
+  dismiss,
+  promise,
+  toast,
+  Toaster,
+  undoable,
+  type ToastPosition,
+} from "./items/toast-stack";
 
 export type Value = number | string | boolean;
 export type Values = Record<string, Value>;
@@ -16,6 +24,7 @@ export type Control = { name: string; label: string } & (
   | { type: "color"; initial: string }
   | { type: "text"; initial: string; maxLength?: number }
   | { type: "toggle"; initial: boolean }
+  | { type: "select"; options: ReadonlyArray<{ value: string; label: string }>; initial: string }
 );
 
 export type Demo = {
@@ -34,6 +43,193 @@ const LOGO_VIEWBOX = "-4 32 434 361";
 /** One JSX attribute: strings quoted, `true` bare, everything else in braces. */
 const attr = (name: string, value: Value) =>
   typeof value === "string" ? `${name}=${JSON.stringify(value)}` : value === true ? name : `${name}={${value}}`;
+
+const TOAST_POSITIONS: ReadonlyArray<{ value: ToastPosition; label: string }> = [
+  { value: "bottom-right", label: "Bottom right" },
+  { value: "bottom-center", label: "Bottom centre" },
+  { value: "top-right", label: "Top right" },
+];
+
+const INITIAL_FILES = [
+  { id: "roadmap", name: "Q4 roadmap" },
+  { id: "notes", name: "Onboarding notes" },
+  { id: "launch", name: "Launch checklist" },
+];
+
+const demoButton =
+  "min-h-11 rounded-full border border-white/20 bg-white/5 px-4 text-sm text-white transition-colors hover:border-white/40 hover:bg-white/10";
+
+/**
+ * Interactive stage for Toast Stack. Triggers sit above the stack so a burst
+ * never covers the buttons, and the toaster is contained in the stage so it
+ * does not collide with the page chrome.
+ */
+function ToastStackDemo({
+  position,
+  max,
+  onPosition,
+}: {
+  position: ToastPosition;
+  max: number;
+  onPosition: (position: ToastPosition) => void;
+}) {
+  const [files, setFiles] = useState(INITIAL_FILES);
+
+  const remove = (file: (typeof INITIAL_FILES)[number]) => {
+    setFiles((current) => current.filter((item) => item.id !== file.id));
+    undoable(`Deleted “${file.name}”`, {
+      undo: () =>
+        setFiles((current) =>
+          current.some((item) => item.id === file.id)
+            ? current
+            : [...current, file].sort(
+                (a, b) =>
+                  INITIAL_FILES.findIndex((item) => item.id === a.id) -
+                  INITIAL_FILES.findIndex((item) => item.id === b.id),
+              ),
+        ),
+      commit: () => {},
+    });
+  };
+
+  return (
+    <div className="flex w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-black">
+      <div className="relative z-10 flex flex-col gap-4 p-4 md:p-5">
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={demoButton} onClick={() => toast("Draft saved")}>
+            Plain
+          </button>
+          <button type="button" className={demoButton} onClick={() => toast.success("Invite sent to Ada Lin")}>
+            Success
+          </button>
+          <button
+            type="button"
+            className={demoButton}
+            onClick={() =>
+              toast.error("Couldn't sync Q4 roadmap", {
+                action: { label: "Retry", onClick: () => toast.success("Q4 roadmap synced") },
+              })
+            }
+          >
+            Error
+          </button>
+          <button
+            type="button"
+            className={demoButton}
+            onClick={() =>
+              promise(() => new Promise((resolve) => setTimeout(resolve, 1400)), {
+                loading: "Uploading onboarding-v3.fig",
+                success: "Uploaded onboarding-v3.fig",
+                error: "Upload failed",
+              })
+            }
+          >
+            Promise
+          </button>
+          <button
+            type="button"
+            className={demoButton}
+            onClick={() =>
+              promise(() => new Promise((_, reject) => setTimeout(() => reject(new Error("Network timed out")), 1400)), {
+                loading: "Uploading onboarding-v3.fig",
+                success: "Uploaded onboarding-v3.fig",
+                error: (error: unknown) => ({
+                  title: "Upload failed",
+                  description: error instanceof Error ? error.message : "Something went wrong",
+                }),
+              }).catch(() => {})
+            }
+          >
+            Promise fail
+          </button>
+          <button
+            type="button"
+            className={demoButton}
+            onClick={() => {
+              toast.success("Link copied");
+              toast.success("Link copied");
+              toast.success("Link copied");
+            }}
+          >
+            Repeat ×3
+          </button>
+          <button
+            type="button"
+            className={demoButton}
+            onClick={() => {
+              toast("Calendar updated");
+              toast.success("Comment posted");
+              toast.info("Two people are viewing");
+              toast.warning("Storage is almost full");
+              toast("Export ready");
+            }}
+          >
+            Burst of five
+          </button>
+          <button type="button" className={demoButton} onClick={() => dismiss()}>
+            Clear all
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs uppercase tracking-[0.14em] text-white/40">Position</span>
+          {TOAST_POSITIONS.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={position === option.value}
+              onClick={() => onPosition(option.value)}
+              className={`min-h-11 rounded-full border px-3 text-sm transition-colors ${
+                position === option.value
+                  ? "border-accent/40 bg-accent/10 text-white"
+                  : "border-white/15 text-white/70 hover:border-white/40 hover:text-white"
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+
+        <label className="block">
+          <span className="text-xs uppercase tracking-[0.14em] text-white/40">Focus stays here</span>
+          <input
+            type="text"
+            placeholder="Type while toasts arrive. F8 jumps to the stack, Escape returns."
+            className="mt-2 min-h-11 w-full rounded-lg border border-white/15 bg-white/5 px-3 text-sm text-white placeholder:text-white/35"
+          />
+        </label>
+
+        {/* The stack lives in this well, so a toast never covers the buttons
+            and a bottom stack is on screen without scrolling the page. */}
+        <div className="relative h-64 overflow-hidden rounded-xl border border-white/10 bg-black">
+          <p className="pointer-events-none absolute inset-x-0 top-3 text-center text-xs uppercase tracking-[0.14em] text-white/30">
+            Stack
+          </p>
+          <Toaster contained position={position} max={max} />
+        </div>
+
+        <ul className="divide-y divide-white/10 overflow-hidden rounded-xl border border-white/10">
+          {files.length === 0 ? (
+            <li className="px-4 py-3 text-sm text-white/45">All files deleted. Undo from the toast, or ⌘Z.</li>
+          ) : (
+            files.map((file) => (
+              <li key={file.id} className="flex items-center justify-between gap-3 px-4 py-2">
+                <span className="text-sm text-white">{file.name}</span>
+                <button
+                  type="button"
+                  onClick={() => remove(file)}
+                  className="min-h-11 rounded-lg px-3 text-sm text-white/70 transition-colors hover:text-white"
+                >
+                  Delete
+                </button>
+              </li>
+            ))
+          )}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 const attrs = (values: Values, names: string[]) => names.map((name) => attr(name, values[name]));
 
@@ -140,6 +336,32 @@ export const demos: Record<string, Demo> = {
       </div>
     ),
     usage: (v) => jsx("SpotlightCard", attrs(v, ["color", "glowOpacity", "size"]), "{children}"),
+  },
+
+  "toast-stack": {
+    controls: [
+      {
+        name: "position",
+        label: "Position",
+        type: "select",
+        initial: "bottom-right",
+        options: [
+          { value: "bottom-right", label: "Bottom right" },
+          { value: "bottom-center", label: "Bottom centre" },
+          { value: "top-right", label: "Top right" },
+        ],
+      },
+      { name: "max", label: "Visible", type: "range", min: 1, max: 5, step: 1, initial: 3 },
+    ],
+    render: (v, set) => (
+      <ToastStackDemo
+        position={String(v.position) as ToastPosition}
+        max={Number(v.max)}
+        onPosition={(position) => set("position", position)}
+      />
+    ),
+    usage: (v) =>
+      `${jsx("Toaster", [...attrs(v, ["position", "max"]), "contained"])}\n{/* toast.success("Invite sent") */}`,
   },
 
   odometer: {
