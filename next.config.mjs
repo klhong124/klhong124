@@ -22,6 +22,13 @@ const nextConfig = {
             // The Showcase moved into the skills pages. Installed skills link to the old addresses.
             { source: '/showcase', destination: '/skills#showcase', permanent: true },
             { source: '/showcase/:slug', destination: '/skills/:slug', permanent: true },
+            // clear-report was renamed to pretty-report.
+            { source: '/skills/clear-report', destination: '/skills/pretty-report', permanent: true },
+            {
+                source: '/skills/clear-report/clear-report.skill',
+                destination: '/skills/pretty-report/pretty-report.skill',
+                permanent: true,
+            },
         ];
     },
     async rewrites() {

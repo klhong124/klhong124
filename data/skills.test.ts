@@ -58,6 +58,11 @@ describe("skills", () => {
     const redirects = await nextConfig.redirects!();
     expect(redirects).toContainEqual({ source: "/showcase", destination: "/skills#showcase", permanent: true });
     expect(redirects).toContainEqual({ source: "/showcase/:slug", destination: "/skills/:slug", permanent: true });
+    expect(redirects).toContainEqual({
+      source: "/skills/clear-report",
+      destination: "/skills/pretty-report",
+      permanent: true,
+    });
   });
 
   it("links recommended skills at a fixed version, credits them and holds no copy", () => {

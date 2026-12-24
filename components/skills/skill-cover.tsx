@@ -15,7 +15,7 @@ import {
 import { usePreviewsPaused } from "./preview-playback";
 import {
   BreadcrumbTrailsScene,
-  ClearReportScene,
+  PrettyReportScene,
   SkillsMergerScene,
   SkillsReminderScene,
   TicketToReviewScene,
@@ -27,7 +27,7 @@ import {
 export const scenes: Record<string, ComponentType<SceneProps>> = {
   "vault-memory": VaultMemoryScene,
   "ticket-to-review": TicketToReviewScene,
-  "clear-report": ClearReportScene,
+  "pretty-report": PrettyReportScene,
   "skills-reminder": SkillsReminderScene,
   "skills-merger": SkillsMergerScene,
   "glyph-field": GlyphFieldScene,

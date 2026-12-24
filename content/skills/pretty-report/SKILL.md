@@ -1,10 +1,10 @@
 ---
-name: clear-report
+name: pretty-report
 description: Use at every reply to the user, even a one-line answer, in a project that has a board (Linear, Jira, GitHub Issues or ticket files) or a wiki. Open it before you look anything up. It covers questions such as "why do we do this?" and "how does this work?", a ticket you start, finish or get stuck on, a decision you need, a status update, and "next". Also when a screen needs something the API doesn't offer yet.
 license: MIT
 ---
 
-# Clear Report
+# Pretty Report
 
 Every reply to the user is the same short report. Each line is something they can check, so do the work behind a line before you write it.
 
@@ -13,27 +13,38 @@ Every reply to the user is the same short report. Each line is something they ca
 The whole reply is these lines, in this order:
 
 ```
-[ABC-124](ticket-link) · Size: S · Parent [ABC-120](ticket-link): 4/10 done
-Status: In Review
-Result: <one sentence: what changed, plus any limitation>
-Checks: ✅ build · ✅ tests · ❌ lint (<reason>) · ⚠️ e2e blocked (<reason>)
-Commit: `abc1234` pushed to `<branch>`
-Review: <one sentence: what to look at>
-Blockers: <None, the ticket to wait for, or one question with the answer you recommend>
-Wiki: [Page name](page-link) updated
-
----
-Next: ⭐ [ABC-125](ticket-link) (S) · [ABC-131](ticket-link) (M)
+╭─ [ABC-124](ticket-link) · S · Parent [ABC-120](ticket-link) (4/10)
+│
+│  Status    ● In Review
+│  Result    <one sentence: what changed, plus any limitation>
+│  Checks    ✓ build · ✓ tests · ✗ lint (<reason>) · ▲ e2e blocked (<reason>) · ○ docs not run
+│  Commit    `abc1234` → `<branch>`
+│  Review    <one sentence: what to look at>
+│  Blockers  <None, the ticket to wait for, or one question with your recommendation>
+│  Wiki      [Page name](page-link) updated
+│
+├─ Next
+╰─ ★ [ABC-125](ticket-link) (S) · [ABC-131](ticket-link) (M)
 ```
 
-Write it as plain Markdown, not in a code block, so the links work. Use no bold.
+Write it as plain Markdown, not in a code block, so the links work. Use no bold. Pad each label so the values line up. Leave the right-hand side open, so a long line never breaks the columns. In a chat that supports Markdown, every ticket link stays clickable. In a plain terminal it reads as monospace text with aligned columns.
+
+| Glyph | What it means |
+| --- | --- |
+| `✓` | passed: you ran it and saw it pass |
+| `✗` | failed: also when it failed before you came |
+| `▲` | blocked: it can't run here |
+| `○` | not run |
+| `●` | the current status |
+| `★` | the ticket to do first, under Next |
+| `→` | from the commit to the branch |
 
 | Line | What it says |
 | --- | --- |
 | Ticket | The size is XS, S, M, L or XL, never hours. For the parent, open it and count its sub-tickets: done, out of all of them. Without a parent, stop after the size. |
-| Status | What the board says now. |
-| Checks | Every check the project has. ✅ passed: you ran it and saw it pass. ❌ failed: also when it failed before you came. ⚠️ blocked: it can't run here. ⏭ not run. |
-| Next | One to three tickets worth doing now, from the board or from what you found. If yours has no ticket, create one. Each is only a link and a size, with ⭐ on the one to do first. When the user says "next", start that one ticket. If it gets stuck, report that and stop: every other ticket waits for its own "next". |
+| Status | What the board says now, after `●`. |
+| Checks | Every check the project has. `✓` passed: you ran it and saw it pass. `✗` failed: also when it failed before you came. `▲` blocked: it can't run here. `○` not run. |
+| Next | One to three tickets worth doing now, from the board or from what you found. If yours has no ticket, create one. Each is only a link and a size, with `★` on the one to do first. When the user says "next", start that one ticket. If it gets stuck, report that and stop: every other ticket waits for its own "next". |
 
 - The ticket says what it is about, so you don't.
 - Every line stays. One with nothing to say gets "None", or "No change" for the wiki.
@@ -41,16 +52,16 @@ Write it as plain Markdown, not in a code block, so the links work. Use no bold.
 A question that belongs to no ticket gets the same report without the ticket line. Next still needs the board, so open it before you answer. The project's rules (`AGENTS.md`, `CLAUDE.md`) say where it is.
 
 ```
-Status: Answered
-Result: <the answer, in one sentence>
-Checks: None
-Commit: None
-Review: None
-Blockers: None
-Wiki: No change
-
----
-Next: ⭐ [ABC-125](ticket-link) (S)
+╭─ Status    ● Answered
+│  Result    <the answer, in one sentence>
+│  Checks    None
+│  Commit    None
+│  Review    None
+│  Blockers  None
+│  Wiki      No change
+│
+├─ Next
+╰─ ★ [ABC-125](ticket-link) (S)
 ```
 
 ## The work behind it
