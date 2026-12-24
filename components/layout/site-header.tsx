@@ -103,7 +103,7 @@ export function SiteHeader() {
                 field={0}
                 className="whitespace-nowrap rounded-xl border border-accent/50 bg-accent/20 px-4 text-fg max-[374px]:px-3 hover:border-accent hover:bg-accent/30"
               >
-                Opensource skills
+                Open source skills
               </MagneticButton>
 
               <button

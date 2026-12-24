@@ -12,7 +12,7 @@ export function SkillsFlag() {
   return (
     <Link href="/skills" className="group absolute right-0 top-6 z-40 overflow-hidden rounded-l-sm pl-2 md:top-8">
       <span className="-mr-2 flex min-h-11 items-center bg-accent pl-8 pr-7 text-fluid-sm font-semibold text-bg transition-transform duration-300 [clip-path:polygon(0_0,100%_0,100%_100%,0_100%,0.875rem_50%)] group-hover:-translate-x-2">
-        Opensource skills
+        Open source skills
       </span>
     </Link>
   );
