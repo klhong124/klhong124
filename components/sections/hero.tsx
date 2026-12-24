@@ -69,7 +69,7 @@ const itemVariants = {
 const IntroCopy = () => (
     <>
         My name is Ryan, a <Highlight>{profile.role}</Highlight>
-        {" "}with 6+ years building high-performance, visually engaging web apps — React, Next.js, TypeScript and GraphQL — where design, motion and engineering intersect.
+        {" "}with 6+ years building web apps in React, Next.js and TypeScript. Now I also build the AI agent workflows that help ship them.
     </>
 );
 

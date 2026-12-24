@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Section } from "@/components/ui/section";
 import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
 import { profile } from "@/data/portfolio-content";
@@ -19,7 +20,7 @@ export function AboutMeSection() {
       </h2>
       <ScrollRevealText
         text={profile.intro}
-        highlights={["React", "Next.js", "TypeScript", "Tailwind CSS", "GraphQL", "Storybook"]}
+        highlights={["React", "Next.js", "TypeScript"]}
         className="mt-6 max-w-measure-tight text-balance font-display text-fluid-2xl font-medium leading-snug text-fg"
       />
       {profile.introDetail.length > 0 && (
@@ -29,6 +30,17 @@ export function AboutMeSection() {
               {paragraph}
             </p>
           ))}
+          <Link
+            href="/skills"
+            className="group inline-flex min-h-11 items-center gap-2 text-fluid-base text-fg"
+          >
+            <span className="underline decoration-accent/60 underline-offset-4 transition-colors group-hover:decoration-accent">
+              See the skills I&rsquo;ve open-sourced
+            </span>
+            <span aria-hidden="true" className="text-accent transition-transform group-hover:translate-x-1">
+              &rarr;
+            </span>
+          </Link>
         </div>
       )}
     </Section>

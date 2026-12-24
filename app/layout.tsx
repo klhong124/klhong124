@@ -38,14 +38,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | Ryan Kwan",
-    default: "Ryan Kwan — Creative Frontend Engineer, London",
+    default: "Ryan Kwan — Software & AI Workflow Engineer, London",
   },
   description,
   applicationName: "Ryan Kwan",
   referrer: "origin-when-cross-origin",
   keywords: [
     "Ryan Kwan",
-    "Creative Frontend Engineer",
+    "Software & AI Workflow Engineer",
     "Frontend Engineer",
     "London",
     "Next.js",
@@ -64,14 +64,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
     siteName: "Ryan Kwan",
-    title: "Ryan Kwan — Creative Frontend Engineer, London",
+    title: "Ryan Kwan — Software & AI Workflow Engineer, London",
     description,
     url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
     creator: "ryankwan",
-    title: "Ryan Kwan — Creative Frontend Engineer, London",
+    title: "Ryan Kwan — Software & AI Workflow Engineer, London",
     description,
   },
 };

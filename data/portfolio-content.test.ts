@@ -19,6 +19,11 @@ describe("portfolio content", () => {
     expect(portfolioContent.timeline.length).toBeGreaterThan(0);
   });
 
+  it("keeps the intro short enough for a search result", () => {
+    // It opens the page's description, and Google shows about 155 characters.
+    expect(portfolioContent.profile.intro.length).toBeLessThanOrEqual(155);
+  });
+
   it("has unique case study slugs", () => {
     const slugs = caseStudies.map((study) => study.slug);
     expect(new Set(slugs).size).toBe(slugs.length);

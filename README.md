@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/klhong124">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3200&pause=700&color=A78BFA&center=true&vCenter=true&width=720&lines=Frontend+Engineer+%E2%80%A2+London%2C+UK;Currently+%40+BuiltByPixel;Next.js+%E2%80%A2+React+%E2%80%A2+TypeScript;Design+systems+that+stay+consistent;Motion+that+earns+its+place" alt="Typing headline"/>
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3200&pause=700&color=A78BFA&center=true&vCenter=true&width=720&lines=Software+%26+AI+Workflow+Engineer+%E2%80%A2+London%2C+UK;Currently+%40+BuiltByPixel;Next.js+%E2%80%A2+React+%E2%80%A2+TypeScript;Design+systems+that+stay+consistent;Motion+that+earns+its+place" alt="Typing headline"/>
   </a>
 </p>
 
@@ -33,8 +33,9 @@
 ---
 
 ### 🌍 About Me
-- 🖥 **Frontend Engineer, London, UK** — currently at **BuiltByPixel**, building and maintaining [parfetts.co.uk](https://parfetts.co.uk) and [online.parfetts.co.uk](https://online.parfetts.co.uk) for an employee-owned UK Cash & Carry wholesaler.
+- 🖥 **Software & AI Workflow Engineer, London, UK** — currently at **BuiltByPixel**, building and maintaining [parfetts.co.uk](https://parfetts.co.uk) and [online.parfetts.co.uk](https://online.parfetts.co.uk) for an employee-owned UK Cash & Carry wholesaler.
 - ⚡️ I build fast, accessible interfaces for the web with **Next.js, React and TypeScript**.
+- 🤖 I build **AI agent workflows** and share them as [open-source skills](https://ryankwan.dev/skills).
 - 🎨 I care about **design systems that stay consistent**, data that is **typed at the boundary**, and **motion that earns its place**.
 - 🔧 I like the unglamorous parts: the shared primitives, the edge cases, the second release.
 - 🧪 My portfolio doubles as an **experiments lab** — React Three Fiber scenes, canvas effects and scroll-linked motion get tested there before they reach client work.

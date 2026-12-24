@@ -110,8 +110,8 @@ export default async function Image() {
               maxWidth: 960,
             }}
           >
-            React · Next.js · TypeScript · GraphQL — immersive digital
-            experiences where design, motion and engineering intersect.
+            Web apps in React, Next.js and TypeScript, and the AI agent
+            workflows that help ship them.
           </div>
           <div
             style={{
