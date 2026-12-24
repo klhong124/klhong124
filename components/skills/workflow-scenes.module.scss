@@ -101,61 +101,6 @@
   70% { transform: scale(1.2); }
 }
 
-/* pretty-report: a long reply is written, shrinks to a terminal report, and the lines are checked one by one. */
-
-.longReply {
-  opacity: 0;
-  transform-origin: center;
-  animation-name: long-reply;
-}
-
-.unwritten {
-  transform: scaleY(0);
-  transform-origin: bottom;
-  animation-name: unwritten;
-}
-
-.reading {
-  opacity: 0;
-  animation-name: reading;
-}
-
-@keyframes long-reply {
-  0%, 10% { transform: none; opacity: 0; }
-  10.01%, 34% { transform: none; opacity: 1; }
-  42%, 100% { transform: scaleY(0.4); opacity: 0; }
-}
-
-@keyframes unwritten {
-  0%, 10%, 28%, 100% { transform: scaleY(0); }
-  10.01%, 12% { transform: none; animation-timing-function: steps(10); }
-}
-
-@keyframes reading {
-  0%, 50% { transform: none; opacity: 0; }
-  53%, 56% { transform: none; opacity: 1; }
-  60%, 63% { transform: translateY(18px); }
-  67%, 70% { transform: translateY(36px); }
-  74%, 77% { transform: translateY(54px); }
-  81%, 84% { transform: translateY(72px); }
-  88%, 92% { transform: translateY(90px); opacity: 1; }
-  96%, 100% { transform: translateY(90px); opacity: 0; }
-}
-
-@for $i from 0 through 5 {
-  $start: 38% + $i * 1.5%;
-
-  .row#{$i} {
-    animation-name: row#{$i};
-  }
-
-  @keyframes row#{$i} {
-    0%, 6%, #{$start + 7%}, 100% { transform: none; opacity: 1; }
-    10% { transform: none; opacity: 0; }
-    10.01%, #{$start} { transform: translateY(10px); opacity: 0; }
-  }
-}
-
 /* skills-reminder: a request is typed, the skill offers itself, and Yes is pressed. */
 
 .typed {

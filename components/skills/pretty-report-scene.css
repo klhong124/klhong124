@@ -1,0 +1,116 @@
+/* Pretty-report cover: a dark terminal, pinned and bled off the foot of the 16:9 stage. */
+
+.pr-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.pr-scene .ss-fit {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.pr-scene .ss-stage {
+  overflow: hidden;
+  background: rgb(var(--surface));
+  --gutter: 36px;
+  --ss-mono: "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+}
+
+.pr-window {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  width: calc(100% - var(--gutter) * 2);
+  height: calc(100% - var(--gutter) + 78px);
+  --ss-term-path: #8b7cc9;
+  --ss-term-sigil: #a78bfa;
+  --ss-term-ok: #a78bfa;
+}
+
+.pr-body {
+  gap: 8px;
+  padding: 8px 18px 28px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.pr-report {
+  display: flex;
+  flex-direction: column;
+  color: #d7d7de;
+}
+
+.pr-line {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1ch;
+  min-height: 1.55em;
+  white-space: pre;
+}
+
+.pr-line[data-cols="kv"] {
+  grid-template-columns: 3ch 8.2ch minmax(0, 1fr);
+}
+
+.pr-prefix,
+.pr-label {
+  color: #7a7a84;
+}
+
+.pr-line[data-tone="ticket"] .pr-value,
+.pr-line[data-tone="next"] .pr-value {
+  color: #c4b5fd;
+}
+
+.pr-line[data-tone="ticket"] .pr-prefix,
+.pr-line[data-tone="next"] .pr-prefix {
+  color: #8b7cc9;
+}
+
+.pr-mark {
+  display: inline-block;
+  width: 1.4ch;
+  color: #7a7a84;
+}
+
+.pr-mark[data-state="pass"],
+.pr-line[data-tone="ticket"] .pr-mark {
+  color: #a78bfa;
+}
+
+.pr-check {
+  color: #ececf1;
+}
+
+.pr-dot,
+.pr-arrow,
+.pr-pending {
+  color: #7a7a84;
+}
+
+.pr-scene .ss-stage[data-layout="compact"] {
+  --gutter: 16px;
+}
+
+.pr-scene .ss-stage[data-layout="compact"] .pr-window {
+  height: calc(100% - var(--gutter) + 46px);
+}
+
+.pr-scene .ss-stage[data-layout="compact"] .pr-body {
+  gap: 4px;
+  padding: 6px 14px 22px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.pr-scene .ss-stage[data-layout="compact"] .pr-line {
+  grid-template-columns: 3ch minmax(0, 1fr);
+  min-height: 1.45em;
+}
+
+.pr-scene .ss-stage[data-layout="compact"] .pr-line[data-cols="kv"] {
+  grid-template-columns: 3ch 7.4ch minmax(0, 1fr);
+}

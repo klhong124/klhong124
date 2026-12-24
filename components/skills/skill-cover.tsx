@@ -13,9 +13,9 @@ import {
   type SceneProps,
 } from "./component-scenes";
 import { usePreviewsPaused } from "./preview-playback";
+import { PrettyReportScene } from "./pretty-report-scene";
 import {
   BreadcrumbTrailsScene,
-  PrettyReportScene,
   SkillsMergerScene,
   SkillsReminderScene,
   TicketToReviewScene,
