@@ -5,7 +5,8 @@ import { showcaseLinks } from "@/data/showcase";
 import { workflowSkills } from "@/data/skills";
 
 export const metadata: Metadata = {
-  title: "Showcase",
+  // A plain string here would drop the root layout's template for the pages below.
+  title: { default: "Showcase", template: "%s | Ryan Kwan" },
   description: "A library of original UI effects. Preview them live, then copy the code or a prompt for your AI agent.",
 };
 
