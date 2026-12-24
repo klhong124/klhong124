@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { BreadcrumbTrails, type BreadcrumbItem, type BreadcrumbSibling } from "./items/breadcrumb-trails";
 import { GlyphField } from "./items/glyph-field";
 import { InkText } from "./items/ink-text";
 import { MagneticButton } from "./items/magnetic-button";
@@ -401,4 +402,242 @@ export const demos: Record<string, Demo> = {
         ...attrs(v, ["duration", "stagger", "delay", "separator", "prefix"]),
       ]),
   },
+
+  "breadcrumb-trails": {
+    controls: [
+      { name: "width", label: "Trail width", type: "range", min: 240, max: 640, step: 10, initial: 560 },
+      { name: "siblings", label: "Sibling menus", type: "toggle", initial: true },
+      { name: "longName", label: "Long current name", type: "toggle", initial: false },
+    ],
+    render: (v, set) => (
+      <BreadcrumbDemo
+        width={Number(v.width)}
+        siblings={Boolean(v.siblings)}
+        longName={Boolean(v.longName)}
+        onWidth={(width) => set("width", width)}
+      />
+    ),
+    usage: (v) =>
+      jsx("BreadcrumbTrails", [
+        "items={items}",
+        v.siblings === true ? "siblings={loadSiblings}" : "",
+      ].filter(Boolean)),
+  },
 };
+
+type DemoNode = { id: string; label: string; children?: DemoNode[] };
+
+const STUDIO_TREE: DemoNode = {
+  id: "studio",
+  label: "Studio",
+  children: [
+    {
+      id: "clients",
+      label: "Clients",
+      children: [
+        {
+          id: "kyoto",
+          label: "Kyoto House",
+          children: [
+            {
+              id: "drawings",
+              label: "Drawings",
+              children: [
+                { id: "ground", label: "Ground floor" },
+                { id: "first", label: "First floor" },
+                { id: "roof", label: "Roof terrace" },
+              ],
+            },
+            { id: "models", label: "Models" },
+            { id: "photos", label: "Photos" },
+          ],
+        },
+        { id: "osaka", label: "Osaka Loft" },
+        { id: "seoul", label: "Seoul Annex" },
+      ],
+    },
+    { id: "archive", label: "Archive" },
+    { id: "notes", label: "Studio notes" },
+  ],
+};
+
+const FILE_TREE: DemoNode = {
+  id: "src",
+  label: "src",
+  children: [
+    {
+      id: "components",
+      label: "components",
+      children: [
+        {
+          id: "showcase",
+          label: "showcase",
+          children: [
+            {
+              id: "items",
+              label: "items",
+              children: [
+                { id: "breadcrumb", label: "breadcrumb-trails.tsx" },
+                { id: "odometer", label: "odometer.tsx" },
+                { id: "spotlight", label: "spotlight-card.tsx" },
+              ],
+            },
+            { id: "demos", label: "demos.tsx" },
+            { id: "playground", label: "playground.tsx" },
+          ],
+        },
+        { id: "layout", label: "layout" },
+        { id: "ui", label: "ui" },
+      ],
+    },
+    { id: "app", label: "app" },
+    { id: "data", label: "data" },
+  ],
+};
+
+const TWO_LEVEL: BreadcrumbItem[] = [
+  { label: "Showcase", href: "#showcase" },
+  { label: "Breadcrumb Trails", href: "#breadcrumb-trails" },
+];
+
+const PRESETS = [
+  { id: "two", label: "Two levels" },
+  { id: "studio", label: "Studio path" },
+  { id: "files", label: "File path" },
+] as const;
+
+function pathFrom(tree: DemoNode, ids: string[]): BreadcrumbItem[] {
+  const items: BreadcrumbItem[] = [];
+  let node: DemoNode | undefined = tree;
+  for (let index = 0; index < ids.length; index++) {
+    if (!node || node.id !== ids[index]) break;
+    items.push({ label: node.label, href: `#${ids.slice(0, index + 1).join("/")}` });
+    node = node.children?.find((child) => child.id === ids[index + 1]);
+  }
+  return items;
+}
+
+function nodeAt(tree: DemoNode, ids: string[]) {
+  let node: DemoNode | undefined = tree;
+  for (let index = 0; index < ids.length; index++) {
+    if (!node || node.id !== ids[index]) return undefined;
+    if (index === ids.length - 1) return node;
+    node = node.children?.find((child) => child.id === ids[index + 1]);
+  }
+  return node;
+}
+
+function siblingsOf(tree: DemoNode, ids: string[], index: number): BreadcrumbSibling[] {
+  const parentIds = ids.slice(0, index);
+  const parent = parentIds.length === 0 ? undefined : nodeAt(tree, parentIds);
+  const peers = parentIds.length === 0 ? [tree] : (parent?.children ?? []);
+  return peers.map((peer) => ({
+    label: peer.label,
+    href: `#${[...parentIds, peer.id].join("/")}`,
+    current: peer.id === ids[index],
+  }));
+}
+
+function BreadcrumbDemo({
+  width,
+  siblings,
+  longName,
+  onWidth,
+}: {
+  width: number;
+  siblings: boolean;
+  longName: boolean;
+  onWidth: (width: number) => void;
+}) {
+  const [preset, setPreset] = useState<(typeof PRESETS)[number]["id"]>("studio");
+  const [ids, setIds] = useState(["studio", "clients", "kyoto", "drawings", "ground"]);
+  const drag = useRef<{ startX: number; startWidth: number } | null>(null);
+
+  const tree = preset === "files" ? FILE_TREE : STUDIO_TREE;
+  const items =
+    preset === "two"
+      ? TWO_LEVEL
+      : pathFrom(tree, ids).map((item, index, list) =>
+          longName && index === list.length - 1
+            ? { ...item, label: `${item.label} — a deliberately long page title that should ellipsis` }
+            : item,
+        );
+  const current = items[items.length - 1]?.label ?? "";
+
+  const go = (href: string) => {
+    if (preset === "two") return;
+    const next = href.replace(/^#/, "").split("/").filter(Boolean);
+    if (next.length) setIds(next);
+  };
+
+  const onDrag = (event: PointerEvent<HTMLButtonElement>) => {
+    if (!drag.current) return;
+    const next = Math.round(drag.current.startWidth + (event.clientX - drag.current.startX));
+    onWidth(Math.min(640, Math.max(240, next)));
+  };
+
+  return (
+    <div className="flex w-full max-w-3xl flex-col items-center gap-6">
+      <div className="flex flex-wrap justify-center gap-2">
+        {PRESETS.map((entry) => (
+          <button
+            key={entry.id}
+            type="button"
+            onClick={() => {
+              setPreset(entry.id);
+              if (entry.id === "studio") setIds(["studio", "clients", "kyoto", "drawings", "ground"]);
+              if (entry.id === "files") setIds(["src", "components", "showcase", "items", "breadcrumb"]);
+            }}
+            className={`min-h-11 rounded-full border px-4 text-sm transition-colors ${
+              preset === entry.id
+                ? "border-accent/40 bg-accent/10 text-fg"
+                : "border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10"
+            }`}
+          >
+            {entry.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="relative max-w-full" style={{ width }}>
+        <div
+          className="rounded-xl border border-white/10 bg-black/40 px-3 py-4"
+          onClick={(event) => {
+            const link = (event.target as HTMLElement).closest("a");
+            if (!link) return;
+            event.preventDefault();
+            go(link.getAttribute("href") ?? "");
+          }}
+        >
+          <BreadcrumbTrails
+            items={items}
+            siblings={
+              siblings && preset !== "two"
+                ? (_item, index) => siblingsOf(tree, ids, index)
+                : undefined
+            }
+          />
+          <h2 className="mt-4 truncate px-1.5 font-display text-2xl font-semibold text-white">{current}</h2>
+          <p className="mt-2 px-1.5 text-sm text-white/50">
+            Narrow the trail to fold the middle. Open … or a separator to jump.
+          </p>
+        </div>
+        <button
+          type="button"
+          aria-label="Resize the trail"
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.current = { startX: event.clientX, startWidth: width };
+          }}
+          onPointerMove={onDrag}
+          onPointerUp={() => {
+            drag.current = null;
+          }}
+          className="absolute -right-2 top-1/2 flex h-16 w-4 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border border-white/20 bg-surface"
+        >
+          <span aria-hidden="true" className="h-8 w-px bg-white/40" />
+        </button>
+      </div>
+    </div>
+  );
+}
