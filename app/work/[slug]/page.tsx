@@ -96,10 +96,12 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
         study.coverImage && (
           <div className="group relative mt-12 md:w-2/3">
             {/* Ambient accent wash behind the cover, so it sits in a pool of
-                light instead of floating on flat black. */}
+                light instead of floating on flat black. It reaches as far
+                sideways as section-wrap's padding; any further and the page
+                gets wider than a phone's screen. */}
             <div
               aria-hidden="true"
-              className="absolute -inset-x-8 -inset-y-10 -z-10 rounded-[3rem] bg-accent/10 blur-3xl"
+              className="absolute -inset-x-4 -inset-y-10 -z-10 rounded-[3rem] bg-accent/10 blur-3xl sm:-inset-x-8"
             />
             <CoverImage
               src={study.coverImage}
