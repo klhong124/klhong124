@@ -1,6 +1,6 @@
 {
   "about": "Written by `npm run sync:skills`. Edit the skills in klhong124/skills, not here.",
-  "commit": "37ee9cdecc1faf781e00f113bb6a5ba8a861b315",
+  "commit": "ed0a79e7eb7189fe7259bd4d21b4ba530ab9b06e",
   "skills": [
     {
       "name": "vault-memory",
@@ -10,6 +10,11 @@
     {
       "name": "ticket-to-review",
       "tagline": "From ticket to reviewed code, with nothing lost in chat.",
+      "updated": "2026-12-24"
+    },
+    {
+      "name": "clear-report",
+      "tagline": "Every reply is one short report that you can check line by line.",
       "updated": "2026-12-24"
     },
     {

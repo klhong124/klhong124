@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { MousePointer2 } from "lucide-react";
+import { MousePointer2, Star } from "lucide-react";
 import { cn } from "@/utils/cn";
 import type { SceneProps } from "./component-scenes";
 import styles from "./workflow-scenes.module.scss";
@@ -104,6 +104,55 @@ export function TicketToReviewScene({ playing }: SceneProps) {
         <Bar x={30} y={76} width={62} className="fill-white/10" />
         <Bar x={30} y={76} width={62} className={cn("fill-accent", styles.progress)} />
         <Tick x={97} y={45} className={styles.passed} />
+      </g>
+    </Scene>
+  );
+}
+
+const LONG_REPLY = [186, 174, 190, 128, 182, 192, 168, 188, 179, 104];
+const REPORT = [
+  { label: "Status", value: "In review" },
+  { label: "Checks", value: "build · tests" },
+  { label: "Commit", value: "a1b2c3d" },
+];
+
+/** A long reply becomes a short report, and every line of it is checked. */
+export function ClearReportScene({ playing }: SceneProps) {
+  return (
+    <Scene playing={playing}>
+      <rect x={48} y={16} width={224} height={148} rx={11} className="fill-[#17171d] stroke-white/20" />
+      <g className={styles.longReply}>
+        {LONG_REPLY.map((width, index) => (
+          <Bar key={width} x={64} y={34 + index * 12} width={width} className="fill-white/30" />
+        ))}
+        {/* Covers the lines, and gives way to one after another as they are written. */}
+        <rect x={62} y={30} width={196} height={120} className={cn("fill-[#17171d]", styles.unwritten)} />
+      </g>
+      <rect x={56} y={27} width={208} height={26} rx={6} className={cn("fill-accent/15", styles.reading)} />
+      <g className="text-[12.5px]">
+        {REPORT.map(({ label, value }, index) => (
+          <g key={label} className={styles[`row${index}`]}>
+            <text x={66} y={44.4 + index * 28} className="fill-muted">
+              {label}
+            </text>
+            <text x={122} y={44.4 + index * 28} className="fill-fg font-medium">
+              {value}
+            </text>
+            <Tick x={248} y={40 + index * 28} className={styles[`checked${index}`]} />
+          </g>
+        ))}
+        <g className={styles.row3}>
+          <path d="M64 117h192" className="stroke-white/10" />
+          <text x={66} y={142.4} className="fill-muted">
+            Next
+          </text>
+          <g className={styles.checked3}>
+            <Star x={122} y={130.5} width={15} height={15} className="fill-accent text-accent" />
+          </g>
+          <text x={143} y={142.4} className="fill-fg font-medium">
+            ABC-125
+          </text>
+        </g>
       </g>
     </Scene>
   );
