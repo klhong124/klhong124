@@ -1,6 +1,6 @@
 {
   "about": "Written by `npm run sync:skills`. Edit the skills in klhong124/skills, not here.",
-  "commit": "ed0a79e7eb7189fe7259bd4d21b4ba530ab9b06e",
+  "commit": "5f3e6f108806dda6cccdf21297ed29cd178aa20e",
   "skills": [
     {
       "name": "vault-memory",
@@ -13,7 +13,7 @@
       "updated": "2026-12-24"
     },
     {
-      "name": "clear-report",
+      "name": "pretty-report",
       "tagline": "Every reply is one short report that you can check line by line.",
       "updated": "2026-12-24"
     },

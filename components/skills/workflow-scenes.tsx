@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { MousePointer2, Star } from "lucide-react";
+import { MousePointer2 } from "lucide-react";
 import { cn } from "@/utils/cn";
 import type { SceneProps } from "./component-scenes";
 import styles from "./workflow-scenes.module.scss";
@@ -109,50 +109,104 @@ export function TicketToReviewScene({ playing }: SceneProps) {
   );
 }
 
-const LONG_REPLY = [186, 174, 190, 128, 182, 192, 168, 188, 179, 104];
+const LONG_REPLY = [196, 184, 200, 138, 192, 202, 178, 198, 189, 114];
 const REPORT = [
-  { label: "Status", value: "In review" },
-  { label: "Checks", value: "build · tests" },
-  { label: "Commit", value: "a1b2c3d" },
+  {
+    prefix: "╭─",
+    parts: [
+      { text: "ABC-124", className: "fill-accent" },
+      { text: " · S", className: "fill-muted" },
+    ],
+  },
+  {
+    prefix: "│ ",
+    label: "Status",
+    parts: [
+      { text: "● ", className: "fill-accent" },
+      { text: "In Review", className: "fill-fg" },
+    ],
+  },
+  {
+    prefix: "│ ",
+    label: "Checks",
+    parts: [
+      { text: "✓ ", className: "fill-accent" },
+      { text: "build · ", className: "fill-fg" },
+      { text: "✓ ", className: "fill-accent" },
+      { text: "tests", className: "fill-fg" },
+    ],
+  },
+  {
+    prefix: "│ ",
+    label: "Commit",
+    parts: [
+      { text: "a1b2c3d", className: "fill-fg" },
+      { text: " → ", className: "fill-muted" },
+      { text: "feat", className: "fill-fg" },
+    ],
+  },
+  { prefix: "├─", parts: [{ text: "Next", className: "fill-muted" }] },
+  {
+    prefix: "╰─",
+    parts: [
+      { text: "★ ", className: "fill-accent" },
+      { text: "ABC-125", className: "fill-accent" },
+      { text: " (S)", className: "fill-muted" },
+    ],
+  },
 ];
 
-/** A long reply becomes a short report, and every line of it is checked. */
-export function ClearReportScene({ playing }: SceneProps) {
+/** A long reply becomes a terminal-styled report, and every line of it is checked. */
+export function PrettyReportScene({ playing }: SceneProps) {
   return (
     <Scene playing={playing}>
-      <rect x={48} y={16} width={224} height={148} rx={11} className="fill-[#17171d] stroke-white/20" />
+      <rect x={22} y={12} width={276} height={156} rx={10} className="fill-[#0c0c10] stroke-white/15" />
+      <rect x={22} y={12} width={276} height={22} rx={10} className="fill-white/[0.04]" />
+      <rect x={22} y={24} width={276} height={10} className="fill-white/[0.04]" />
+      <circle cx={36} cy={23} r={3.2} className="fill-[#ff5f57]" />
+      <circle cx={47} cy={23} r={3.2} className="fill-[#febc2e]" />
+      <circle cx={58} cy={23} r={3.2} className="fill-[#28c840]" />
+      <text x={160} y={26.6} textAnchor="middle" className="fill-muted font-mono text-[8.5px]">
+        pretty-report
+      </text>
       <g className={styles.longReply}>
         {LONG_REPLY.map((width, index) => (
-          <Bar key={width} x={64} y={34 + index * 12} width={width} className="fill-white/30" />
+          <Bar key={width} x={38} y={46 + index * 11} width={width} className="fill-white/30" />
         ))}
         {/* Covers the lines, and gives way to one after another as they are written. */}
-        <rect x={62} y={30} width={196} height={120} className={cn("fill-[#17171d]", styles.unwritten)} />
+        <rect x={36} y={42} width={248} height={116} className={cn("fill-[#0c0c10]", styles.unwritten)} />
       </g>
-      <rect x={56} y={27} width={208} height={26} rx={6} className={cn("fill-accent/15", styles.reading)} />
-      <g className="text-[12.5px]">
-        {REPORT.map(({ label, value }, index) => (
-          <g key={label} className={styles[`row${index}`]}>
-            <text x={66} y={44.4 + index * 28} className="fill-muted">
-              {label}
+      <rect x={32} y={40} width={256} height={18} rx={4} className={cn("fill-accent/15", styles.reading)} />
+      <g className="font-mono text-[11px]">
+        {REPORT.map(({ prefix, label, parts }, index) => (
+          <g key={`${prefix}-${index}`} className={styles[`row${index}`]}>
+            <text x={38} y={53.4 + index * 18} className="fill-muted">
+              {prefix}
             </text>
-            <text x={122} y={44.4 + index * 28} className="fill-fg font-medium">
-              {value}
+            {label && (
+              <text x={62} y={53.4 + index * 18} className="fill-muted">
+                {label}
+              </text>
+            )}
+            <text x={label ? 118 : 62} y={53.4 + index * 18}>
+              {parts.map(({ text, className }) => (
+                <tspan key={text} className={className}>
+                  {text}
+                </tspan>
+              ))}
             </text>
-            <Tick x={248} y={40 + index * 28} className={styles[`checked${index}`]} />
+            <g className={styles[`checked${index}`]}>
+              <path
+                d={`M268 ${49.2 + index * 18}l2.2 2.3 4.4-4.8`}
+                fill="none"
+                strokeWidth={1.6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="stroke-accent"
+              />
+            </g>
           </g>
         ))}
-        <g className={styles.row3}>
-          <path d="M64 117h192" className="stroke-white/10" />
-          <text x={66} y={142.4} className="fill-muted">
-            Next
-          </text>
-          <g className={styles.checked3}>
-            <Star x={122} y={130.5} width={15} height={15} className="fill-accent text-accent" />
-          </g>
-          <text x={143} y={142.4} className="fill-fg font-medium">
-            ABC-125
-          </text>
-        </g>
       </g>
     </Scene>
   );

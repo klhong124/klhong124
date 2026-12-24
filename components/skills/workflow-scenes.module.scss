@@ -101,7 +101,7 @@
   70% { transform: scale(1.2); }
 }
 
-/* clear-report: a long reply is written, shrinks to a four-line report, and the lines are checked one by one. */
+/* pretty-report: a long reply is written, shrinks to a terminal report, and the lines are checked one by one. */
 
 .longReply {
   opacity: 0;
@@ -134,15 +134,17 @@
 @keyframes reading {
   0%, 50% { transform: none; opacity: 0; }
   53%, 56% { transform: none; opacity: 1; }
-  60%, 63% { transform: translateY(28px); }
-  67%, 70% { transform: translateY(56px); }
-  75%, 82% { transform: translateY(98px); opacity: 1; }
-  88%, 100% { transform: translateY(98px); opacity: 0; }
+  60%, 63% { transform: translateY(18px); }
+  67%, 70% { transform: translateY(36px); }
+  74%, 77% { transform: translateY(54px); }
+  81%, 84% { transform: translateY(72px); }
+  88%, 92% { transform: translateY(90px); opacity: 1; }
+  96%, 100% { transform: translateY(90px); opacity: 0; }
 }
 
-@for $i from 0 through 3 {
-  $start: 38% + $i * 2%;
-  $read: 54% + $i * 7%;
+@for $i from 0 through 5 {
+  $start: 38% + $i * 1.5%;
+  $read: 54% + $i * 6%;
 
   .row#{$i} {
     animation-name: row#{$i};
