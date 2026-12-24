@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ticket to Review"
+  short_description: "From ticket to reviewed code, with nothing lost in chat."

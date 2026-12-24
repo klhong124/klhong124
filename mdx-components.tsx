@@ -9,7 +9,7 @@ import Link from "next/link";
  * elements here needs no dependency and matches the structured sections above
  * the notes. Internal links go through next/link; external ones open in a new tab.
  */
-const components = {
+export const components = {
   h2: ({ children }) => (
     <h2 className="mt-12 text-balance text-fluid-xl font-semibold text-fg first:mt-0">{children}</h2>
   ),

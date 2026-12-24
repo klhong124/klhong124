@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ink Text"
+  short_description: "Outlined type you paint with the cursor, leaving gradient ink that fades as you go."

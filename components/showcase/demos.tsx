@@ -15,6 +15,7 @@ import {
   undoable,
   type ToastPosition,
 } from "./items/toast-stack";
+import { LOGO_PATH, LOGO_VIEWBOX } from "./logo";
 
 export type Value = number | string | boolean;
 export type Values = Record<string, Value>;
@@ -34,11 +35,6 @@ export type Demo = {
   /** The JSX a visitor would write to get what they see. */
   usage: (values: Values) => string;
 };
-
-/** The `/r` mark from public/logo.svg, cropped to its drawn area. */
-const LOGO_PATH =
-  "M430 138.291V204.469C411.384 203.753 392.741 204.252 374.19 205.962C359.848 207.285 346.269 213.021 335.326 222.381C324.382 231.74 316.612 244.262 313.087 258.221C310.469 268.588 309.144 279.239 309.144 289.931V393H233.1V138.291H309.521V193.156C313.475 184.904 318.256 177.073 323.79 169.784C331.221 159.997 340.817 152.061 351.826 146.597C362.836 141.134 374.961 138.291 387.253 138.291H430ZM219.642 32L131.662 223.756H61.8883L150.53 32H219.642ZM130.226 249.207L64.6484 393H-4.00002L62.6486 249.207H130.226Z";
-const LOGO_VIEWBOX = "-4 32 434 361";
 
 /** One JSX attribute: strings quoted, `true` bare, everything else in braces. */
 const attr = (name: string, value: Value) =>

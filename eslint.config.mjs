@@ -7,7 +7,8 @@ import typescript from "eslint-config-next/typescript";
  */
 const config = [
   {
-    ignores: [".next/**", "node_modules/**", "public/**", "next-env.d.ts"],
+    // content/skills is a copy of another repository, which has its own checks.
+    ignores: [".next/**", "node_modules/**", "public/**", "content/skills/**", "next-env.d.ts"],
   },
   ...coreWebVitals,
   ...typescript,

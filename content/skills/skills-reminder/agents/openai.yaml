@@ -1,0 +1,3 @@
+interface:
+  display_name: "Skills Reminder"
+  short_description: "Finds the skills you forgot you installed, and asks before using them."
