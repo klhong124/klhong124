@@ -13,14 +13,14 @@ import { portfolioContentSchema, type PortfolioContent } from "@/lib/content/sch
 const content = {
   profile: {
     name: "Ryan Kwan",
-    role: "Creative Frontend Engineer",
+    role: "Software & AI Workflow Engineer",
     location: "London, UK",
     currently: "BuiltByPixel",
     intro:
-      "Creative frontend engineer with 6+ years of experience building high-performance, visually engaging web applications, with a strong focus on user experience, interaction and modern frontend architecture. Specialised in React, Next.js, TypeScript, Tailwind CSS, GraphQL, and component-driven development with Storybook.",
+      "Software and AI workflow engineer with 6+ years of experience building high-performance, interaction-rich web applications in React, Next.js, TypeScript, Tailwind CSS, and GraphQL. I design and run AI agent workflows with the same discipline as a real software engineering team.",
     introDetail: [
-      "Experienced in delivering design-focused digital products from concept to production — animation-rich interfaces, scalable design systems, advanced search experiences, and performant ecommerce and CMS platforms. Strong eye for detail, with a proven ability to translate complex Figma designs into polished, responsive and accessible user interfaces.",
-      "Collaborative and product-minded, working across frontend, backend, design and client teams to deliver reliable, maintainable, customer-focused solutions. Passionate about immersive digital experiences where design, motion and engineering intersect.",
+      "I build design-focused web products from concept to production — scalable design systems, motion-led interfaces, ecommerce platforms, and full-stack tools — with a strong focus on architecture, accessibility, and maintainability.",
+      "Alongside software and frontend craft, I build the workflows, reusable agent skills, and Git-backed memory systems that let AI operate like a real engineering team: reading the repo wiki and ticket board first, respecting backend contracts, running type checks and tests, and shipping clean diffs ready for review.",
     ],
     email: "hello@ryankwan.dev",
     links: [
