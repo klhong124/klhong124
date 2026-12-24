@@ -17,7 +17,7 @@ const content = {
     location: "London, UK",
     currently: "BuiltByPixel",
     intro:
-      "Software and AI workflow engineer with 6+ years of experience building high-performance, interaction-rich web applications in React, Next.js, TypeScript, Tailwind CSS, and GraphQL. I design and run AI agent workflows with the same discipline as a real software engineering team.",
+      "Software and AI workflow engineer with 6+ years in React, Next.js and TypeScript. I build web apps, and the AI agent workflows that help ship them.",
     introDetail: [
       "I build design-focused web products from concept to production — scalable design systems, motion-led interfaces, ecommerce platforms, and full-stack tools — with a strong focus on architecture, accessibility, and maintainability.",
       "Alongside software and frontend craft, I build the workflows, reusable agent skills, and Git-backed memory systems that let AI operate like a real engineering team: reading the repo wiki and ticket board first, respecting backend contracts, running type checks and tests, and shipping clean diffs ready for review.",
@@ -503,6 +503,10 @@ const content = {
     {
       label: "Backend & APIs",
       items: ["GraphQL", "Laravel", "MySQL", "Firebase", "Stripe", "Docker"],
+    },
+    {
+      label: "AI workflows",
+      items: ["Claude Code", "Cursor", "Agent Skills", "MCP", "Linear"],
     },
     {
       label: "Motion",

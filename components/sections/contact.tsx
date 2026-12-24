@@ -15,7 +15,7 @@ export function ContactSection() {
         id="contact-heading"
         eyebrow="Contact"
         title="Get in touch"
-        description="Open to frontend engineering roles in London or remote across the UK. Send a message or email me directly — whichever you prefer."
+        description="Open to software, frontend and AI workflow engineering roles in London or remote across the UK. Send a message or email me directly — whichever you prefer."
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
