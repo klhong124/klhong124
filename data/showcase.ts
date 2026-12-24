@@ -117,6 +117,40 @@ Details:
 - Use only React and CSS.`,
   },
   {
+    slug: "toast-stack",
+    title: "Toast Stack",
+    summary: "Notifications that stack behind the newest, pause while you read them, and offer Undo instead of a confirmation.",
+    deps: ["react"],
+    prompt: `Build a React component called Toaster, plus an imperative API (toast, toast.success, toast.error, toast.loading, promise, undoable, dismiss) for notifications that stack, pause while they are read, and change in place.
+
+Mount <Toaster /> once. It creates the stack on the client. Call the functions from event handlers. Optional props: position ("bottom-right" by default, also bottom-left, bottom-center, top-right, top-left, top-center), max (default 3), contained (pin the stack to a parent instead of the viewport).
+
+The stack:
+1. The stack is position:fixed (or absolute when contained) and out of the document flow, so the page never shifts. A new toast slides in from the stack's edge, a full height past its place, and fades in over 440ms on a critically damped spring (no overshoot). Older toasts step back: each one behind is lined up on the front toast's far edge, 14px further out and 5% smaller, its text faded out, and anything taller than the front clipped to the front's height. At most 3 show; a fourth waits, hidden and inert, and comes back as the front ones leave.
+2. Hovering or focusing the stack fans it out into a list, newest nearest the edge, 10px apart, full size, all text visible. The gaps belong to the hit area, so moving across them never folds it. Leaving folds it back. On touch, a tap fans it out and a tap elsewhere folds it.
+3. When a toast leaves, the front one slides back toward its edge (60% of its height), shrinks to 0.97 and fades over 260ms. One behind it fades where it is. The rest close the gap on the same spring.
+
+Time:
+4. Duration comes from the text: 1.8s + 55ms per character of title and description, never under 4s, never over 10s. Errors and warnings last half again, up to 15s. Anything with an action lasts at least 6s. An error with an action, and a loading toast, stay until they are dealt with.
+5. Only the front toast's clock runs. It pauses on hover, on focus anywhere in the stack, on a tap, and while the tab is hidden. Back from a pause, at least 1s remains.
+
+Change in place:
+6. promise(work, { loading, success, error }) shows one toast. When the work settles, the same toast morphs: the old content leaves (140ms) before the new arrives (240ms after 120ms), the spinner turns into a coloured disc and the glyph draws itself, and the height follows on the stack's spring. A result faster than 600ms still shows loading first.
+7. The same toast again does not add a second one. A ×2 badge grows in, then the number rolls to ×3, the clock restarts, and the toast comes to the front.
+8. undoable(message, { undo, commit }) performs the action at once and shows an Undo toast with a countdown ring that drains. Undo, or Cmd/Ctrl+Z when the user is not typing in a field, restores it and the toast becomes "Restored" for 2.4s. If the toast leaves without Undo (time, swipe, close, or the page being left), commit runs. Undo lasts at least 6s. Merging is off for undo toasts.
+
+Dismiss and motion:
+9. Swipe toward the stack's edge to dismiss: right for right-hand stacks, left for left, down for bottom-center, up for top-center. Past 35% of the toast (80px at most), or a flick, dismisses it. The other way gives at most 24px, like a rubber band.
+10. Under prefers-reduced-motion, toasts fade in place in 150ms: nothing slides, scales, fans out or grows. Check matchMedia before any element.animate() call. The spinner and the countdown ring still turn.
+
+Accessibility:
+11. Two live regions exist from the start: role="status" (aria-live polite) for success, info and loading; role="alert" (aria-live assertive) for errors and warnings. Write into them about 120ms after they exist. Announce the text, with the count for repeats.
+12. Never move focus to a toast when it appears. F8 focuses the newest toast and fans the stack out; Tab reaches its action; Escape returns focus to where it was. A toast that closes while focused hands focus to the next toast, or back, never to the body. Toasts beyond the third, and leaving toasts, are inert and aria-hidden.
+13. Severity has a colour and a glyph. Colour is never the only cue. A toast has a short title, an optional description, and at most one action named with a verb.
+
+Use React for mounting and cleanup. Drive the stack with DOM measurement, CSS transitions and the Web Animations API. No toast library.`,
+  },
+  {
     slug: "odometer",
     title: "Odometer",
     summary: "A mechanical-counter number: when the value changes, each digit rolls on its own to its new value.",
