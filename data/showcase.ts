@@ -143,7 +143,39 @@ Modes and accessibility:
 - With from, hold at from until about 10% of the element scrolls into view (motion's useInView, once), then roll to the value.
 - Under reduced motion (motion's useReducedMotion), set the transition to none so the value just changes.
 - Hide the rolling digits from assistive tech and add a visually hidden copy of the final formatted value, so screen readers never hear a half-rolled number.
-- Known trade-off: the strip is linear, so 9 to 0 rolls back through every digit instead of wrapping forward. Mention this in a code comment.`,
+      - Known trade-off: the strip is linear, so 9 to 0 rolls back through every digit instead of wrapping forward. Mention this in a code comment.`,
+  },
+  {
+    slug: "breadcrumb-trails",
+    title: "Breadcrumb Trails",
+    summary: "A trail that always keeps the parent in view, and folds the middle into a menu when space runs out.",
+    deps: ["react"],
+    prompt: `Build a React component called BreadcrumbTrails that shows where a page sits in a hierarchy. It is the place in the structure, not the pages someone visited.
+
+Props: items (array of { label, href }, root first and current page last), siblings (optional async function from item and index to [{ label, href, current }]), overflowLabel (optional function from hidden count to the overflow button's accessible name), className.
+
+What it looks like:
+1. Render a <nav aria-label="Breadcrumb"> around an ordered list. Ancestors are links. The current page is a <span aria-current="page">, not a link.
+2. Draw each separator as a thin rotated line in CSS. Do not put "/", "›" or similar characters in the markup, so a screen reader never hears them.
+3. Links and buttons are 30px tall with a mouse and 44px with a finger. Hover lightens the background. Focus rings stay visible.
+
+Folding:
+4. Measure each crumb's width once when the trail is built and again after fonts load. Watch the nav with a ResizeObserver; resizing only redoes the fold sum from those cached widths.
+5. Always keep the parent and the current page. When the row is too wide, fold the second level first, then the next ones down, and the root last. Folded levels go into a "…" button whose accessible name is "Show N hidden level(s)".
+6. If everything that can fold has folded and the current name is still too long, ellipsis that name. Never scroll the trail sideways.
+7. A trail of two levels never folds: the parent stays a link.
+
+Menus:
+8. The overflow menu opens under the "…" in 180ms. Enter or click opens it, arrow keys move through the hidden links, Escape closes it and returns focus to the button.
+9. When siblings is set, each separator after the root becomes a button named "Pages beside {level}" and opens the pages beside that level in the same kind of menu. Leave plain separators when siblings is omitted.
+10. Only one menu is open at a time. A second press on the same button closes it.
+
+Details:
+- Place the trail above the page heading.
+- Include a BreadcrumbList JSON-LD block with every level, including folded ones.
+- Respect prefers-reduced-motion: menus appear with no transition.
+- Without JavaScript the whole trail is still there and every link works.
+- Use only React. No animation libraries.`,
   },
 ];
 
