@@ -195,16 +195,6 @@ export function PrettyReportScene({ playing }: SceneProps) {
                 </tspan>
               ))}
             </text>
-            <g className={styles[`checked${index}`]}>
-              <path
-                d={`M268 ${49.2 + index * 18}l2.2 2.3 4.4-4.8`}
-                fill="none"
-                strokeWidth={1.6}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="stroke-accent"
-              />
-            </g>
           </g>
         ))}
       </g>
