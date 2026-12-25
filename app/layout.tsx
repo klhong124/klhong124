@@ -10,6 +10,7 @@ import { Background } from "@/ui/background";
 import Cursor from "@/ui/cursor";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { CommandPalette } from "@/components/layout/command-palette";
+import { MariaChat } from "@/components/maria/maria-chat";
 import { NoiseOverlay } from "@/components/ui/noise-overlay";
 import { profile } from "@/data/portfolio-content";
 import { SITE_URL } from "@/app/sitemap";
@@ -100,6 +101,7 @@ export default function RootLayout({
               <main id="content">{children}</main>
               <SiteFooter />
               <CommandPalette email={profile.email} />
+              <MariaChat email={profile.email} />
               <NoiseOverlay />
               {/* <Cursor /> */}
               <Background />
