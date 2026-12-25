@@ -40,11 +40,16 @@ function MariaBubble({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Greeting() {
+/** Who the visitor is talking to. The button that got them here only said "Ask AI". */
+export function Introduction() {
   return (
-    <MariaBubble>
-      <p>Hi, I&apos;m Maria, Ryan&apos;s personal assistant. Ask me anything about Ryan&apos;s work, experience or projects.</p>
-    </MariaBubble>
+    <div className="px-2 text-center">
+      <h3 className="text-fluid-lg font-semibold">Hi, I&apos;m Maria</h3>
+      <p className="mt-1 text-muted">
+        I&apos;m Ryan&apos;s personal AI assistant. Ask me about his projects, his experience, or how he works. My answers
+        come from this site, and I&apos;ll point you to Ryan for anything it doesn&apos;t cover.
+      </p>
+    </div>
   );
 }
 
