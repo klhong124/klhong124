@@ -15,6 +15,10 @@ const nextConfig = {
     images: {
         formats: ['image/avif', 'image/webp'],
     },
+    // Maria's chat route reads these files when it runs, so they have to ship with it.
+    outputFileTracingIncludes: {
+        '/api/chat': ['./content/notes/*.mdx', './content/skills/*/SKILL.md'],
+    },
     async redirects() {
         return [
             // Retired case study that search engines still have indexed.
