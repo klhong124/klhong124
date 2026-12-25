@@ -5,6 +5,7 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import { Inter_Tight, Space_Grotesk } from "next/font/google";
 import { MouseContextProvider } from "@/hooks/useMouse";
 import { MotionProvider } from "@/lib/motion/motion-provider";
+import { PostHogProvider } from "@/components/PostHogProvider";
 import { Background } from "@/ui/background";
 import Cursor from "@/ui/cursor";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -84,31 +85,33 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className="dark">
       <body className={`${interTight.variable} ${spaceGrotesk.variable}`}>
-        <MotionProvider>
-          <MouseContextProvider>
-            <a
-              href="#content"
-              className="sr-only rounded-md bg-fg px-4 py-3 font-medium text-bg focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100]"
-            >
-              Skip to content
-            </a>
-            {/* The header is rendered by each route rather than here: the
-                homepage places it after the full-screen hero so it only sticks
-                to the top once you scroll past the intro. */}
-            <main id="content">{children}</main>
-            <SiteFooter />
-            <CommandPalette email={profile.email} />
-            <NoiseOverlay />
-            {/* <Cursor /> */}
-            <Background />
-          </MouseContextProvider>
-        </MotionProvider>
-        {/* Vercel's analytics only. GA4 was removed: it was 157KB — more than all
-            first-party JavaScript on the page combined — and the largest remaining
-            drag on LCP. It also set cookies with no consent mechanism, which is not
-            a defensible default for a UK-facing site. */}
-        <VercelSpeedInsights />
-        <VercelAnalytics />
+        <PostHogProvider>
+          <MotionProvider>
+            <MouseContextProvider>
+              <a
+                href="#content"
+                className="sr-only rounded-md bg-fg px-4 py-3 font-medium text-bg focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100]"
+              >
+                Skip to content
+              </a>
+              {/* The header is rendered by each route rather than here: the
+                  homepage places it after the full-screen hero so it only sticks
+                  to the top once you scroll past the intro. */}
+              <main id="content">{children}</main>
+              <SiteFooter />
+              <CommandPalette email={profile.email} />
+              <NoiseOverlay />
+              {/* <Cursor /> */}
+              <Background />
+            </MouseContextProvider>
+          </MotionProvider>
+          {/* Vercel's analytics only. GA4 was removed: it was 157KB — more than all
+              first-party JavaScript on the page combined — and the largest remaining
+              drag on LCP. It also set cookies with no consent mechanism, which is not
+              a defensible default for a UK-facing site. */}
+          <VercelSpeedInsights />
+          <VercelAnalytics />
+        </PostHogProvider>
       </body>
     </html>
   );
