@@ -3,7 +3,8 @@ import { profile } from "@/data/portfolio-content";
 
 export function SiteFooter() {
   return (
-    <footer className="section-wrap border-t border-white/10 py-10 text-fluid-sm text-muted">
+    // The extra room at the bottom keeps the links clear of Maria's button.
+    <footer className="section-wrap border-t border-white/10 pb-24 pt-10 text-fluid-sm text-muted">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <p>{`${profile.role} in ${profile.location}. Currently at ${profile.currently}.`}</p>
         {/* min-h-11 keeps these at 44px, the smallest target that is reliably
