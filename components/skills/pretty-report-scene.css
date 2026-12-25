@@ -42,53 +42,35 @@
   color: #d7d7de;
 }
 
-.pr-line {
-  display: grid;
-  grid-template-columns: 3ch minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: 1ch;
-  min-height: 1.55em;
-  white-space: pre;
+.pr-item {
+  position: relative;
+  padding-left: 2ch;
 }
 
-.pr-line[data-cols="kv"] {
-  grid-template-columns: 3ch 8.2ch minmax(0, 1fr);
-}
-
-.pr-prefix,
-.pr-label {
+.pr-item::before {
+  content: "•";
+  position: absolute;
+  left: 0;
   color: #7a7a84;
 }
 
-.pr-line[data-tone="ticket"] .pr-value,
-.pr-line[data-tone="next"] .pr-value {
+.pr-label {
+  font-weight: 600;
+  color: #ececf1;
+}
+
+.pr-link,
+.pr-code,
+.pr-bar {
   color: #c4b5fd;
 }
 
-.pr-line[data-tone="ticket"] .pr-prefix,
-.pr-line[data-tone="next"] .pr-prefix {
-  color: #8b7cc9;
+.pr-rest {
+  color: #7a7a84;
 }
 
 .pr-mark {
   display: inline-block;
-  width: 1.4ch;
-  color: #7a7a84;
-}
-
-.pr-mark[data-state="pass"],
-.pr-line[data-tone="ticket"] .pr-mark {
-  color: #a78bfa;
-}
-
-.pr-check {
-  color: #ececf1;
-}
-
-.pr-dot,
-.pr-arrow,
-.pr-pending {
-  color: #7a7a84;
 }
 
 .pr-scene .ss-stage[data-layout="compact"] {
@@ -104,13 +86,4 @@
   padding: 6px 14px 22px;
   font-size: 12px;
   line-height: 1.45;
-}
-
-.pr-scene .ss-stage[data-layout="compact"] .pr-line {
-  grid-template-columns: 3ch minmax(0, 1fr);
-  min-height: 1.45em;
-}
-
-.pr-scene .ss-stage[data-layout="compact"] .pr-line[data-cols="kv"] {
-  grid-template-columns: 3ch 7.4ch minmax(0, 1fr);
 }
