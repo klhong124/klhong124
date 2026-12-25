@@ -1,6 +1,11 @@
 # Maria, the chat assistant
 
-Decisions behind the "Ask Maria" chat (issue #9, 2026-12-25). The code says how; this says why.
+Decisions behind the "Ask AI" chat (issue #9, 2026-12-25). The code says how; this says why.
+
+## The button
+
+- **It says "Ask AI", with a sparkle icon, on every screen size** (Ryan, 2026-12-25). It used to say "Ask Maria" with her initial, and only the initial on phones. A visitor doesn't know Maria yet, so she introduces herself inside the chat instead.
+- **It asks for attention once**, three seconds after the page has loaded: a hop, a ring and a twinkle, twice, in under three seconds. It doesn't for visitors who prefer reduced motion or who have opened the chat already.
 
 ## Going live
 

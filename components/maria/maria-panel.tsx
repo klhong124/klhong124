@@ -9,7 +9,7 @@ import { useMotionCapabilities } from "@/lib/motion/motion-provider";
 import { duration, ease, fade } from "@/lib/motion/tokens";
 import { cn } from "@/utils/cn";
 import { MariaAvatar } from "./maria-avatar";
-import { ExchangeMessages, Greeting } from "./maria-messages";
+import { ExchangeMessages, Introduction } from "./maria-messages";
 import type { MariaChatState } from "./use-maria-chat";
 
 const STARTERS = [
@@ -71,7 +71,7 @@ export default function MariaPanel({ chat, email, onClose }: PanelProps) {
 
   useLayoutEffect(() => {
     const log = logRef.current;
-    // An empty chat stays at the top, with the greeting.
+    // An empty chat stays at the top, with the introduction.
     if (log && exchanges.length > 0 && isAtEnd.current) log.scrollTop = log.scrollHeight;
   }, [exchanges, isFull]);
 
@@ -181,7 +181,7 @@ export default function MariaPanel({ chat, email, onClose }: PanelProps) {
         >
           <ol className="space-y-3">
             <li>
-              <Greeting />
+              <Introduction />
             </li>
             {exchanges.map((exchange) => (
               <ExchangeMessages
@@ -194,7 +194,7 @@ export default function MariaPanel({ chat, email, onClose }: PanelProps) {
           </ol>
 
           {exchanges.length === 0 && (
-            <ul aria-label="Questions to start with" className="mt-4 flex flex-col items-start gap-2">
+            <ul aria-label="Questions to start with" className="mt-4 flex flex-col items-center gap-2">
               {STARTERS.map((starter) => (
                 <li key={starter}>
                   <button
