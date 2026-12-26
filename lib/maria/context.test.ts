@@ -23,6 +23,7 @@ describe("Maria's portfolio context", () => {
   it("holds every way to contact Ryan", () => {
     expect(context).toContain(profile.email);
     expect(context).toContain("/#contact");
+    expect(context).toContain("https://ryankwan.dev/mcp");
     for (const { href } of profile.links) expect(context).toContain(href);
   });
 
@@ -102,8 +103,9 @@ describe("Maria's system prompt", () => {
     expect(prompt).toMatch(/project.* also called Maria/i);
   });
 
-  it("points visitors to the contact form and the public address", () => {
+  it("points visitors to the contact form, the public address and the Contact MCP", () => {
     expect(prompt).toContain("(/#contact)");
     expect(prompt).toContain(`(mailto:${profile.email})`);
+    expect(prompt).toContain("/mcp");
   });
 });

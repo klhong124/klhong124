@@ -42,7 +42,7 @@
 - 🏠 I self-host an [Immich photo server](https://gallery.ryankwan.dev/) on a Mac mini behind a Cloudflare Tunnel — the ops side of the hobby.
 - 📸 Weekend photographer — see the [photo gallery](https://gallery.ryankwan.dev/).
 - 💬 Ask me about **design systems, typed API boundaries, motion and interaction, or self-hosting**.
-- 📫 Reach me: **hello@ryankwan.dev**
+- 📫 Reach me: **hello@ryankwan.dev**, or connect an AI to the [Contact MCP](https://ryankwan.dev/mcp)
 
 ---
 

@@ -35,6 +35,18 @@ export function ContactSection() {
             {profile.email}
           </a>
 
+          <h3 className="mt-8 text-fluid-lg font-semibold text-fg">Ask your AI</h3>
+          <p className="mt-3 text-muted">
+            Connect an assistant to the Contact MCP and it can leave me a message
+            after you confirm the details.
+          </p>
+          <a
+            href="/mcp"
+            className="mt-4 inline-flex min-h-11 items-center break-all text-fg underline decoration-accent/60 underline-offset-4 transition-colors hover:decoration-accent"
+          >
+            ryankwan.dev/mcp
+          </a>
+
           <h3 className="mt-8 text-fluid-lg font-semibold text-fg">Elsewhere</h3>
           <ul className="mt-3 space-y-1">
             {profile.links.map((link) => (

@@ -60,6 +60,7 @@ export async function buildPortfolioContext(): Promise<string> {
       `Currently at: ${profile.currently}`,
       `Email: ${profile.email}`,
       "Contact form: /#contact",
+      "Contact MCP: https://ryankwan.dev/mcp",
       ...profile.links.map(({ label, href }) => `${label}: ${href}`),
     ]),
     profile.intro,
