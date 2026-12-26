@@ -6,7 +6,7 @@ A public Model Context Protocol server so any AI assistant can leave Ryan a mess
 
 A visitor talking to Claude, ChatGPT, Cursor or another MCP client can say they want to get in touch. The assistant connects to `https://ryankwan.dev/mcp`, collects a name, an email and a message, shows the draft, and calls `leave_message` only after the person confirms. The same Resend path as the contact form delivers it.
 
-Maria, the assistant on this site, still cannot send anything. She points people at the form, the public address, or this MCP.
+Maria, the assistant on this site, uses the same tools. She collects a name, an email and a message, waits for the visitor to confirm, then calls `leave_message`.
 
 ## Connecting
 

@@ -108,4 +108,12 @@ describe("Maria's system prompt", () => {
     expect(prompt).toContain(`(mailto:${profile.email})`);
     expect(prompt).toContain("/mcp");
   });
+
+  it("lets her leave a confirmed message for Ryan through the Contact MCP tools", () => {
+    expect(prompt).toMatch(/leave a message/i);
+    expect(prompt).toMatch(/name, email and message/i);
+    expect(prompt).toMatch(/confirm/i);
+    expect(prompt).toContain("leave_message");
+    expect(prompt).not.toMatch(/you can't send anything/i);
+  });
 });

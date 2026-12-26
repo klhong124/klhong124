@@ -29,7 +29,12 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("askMaria", () => {
   it("sends the chat and hands over the reply so far each time more arrives", async () => {
-    server.mockResolvedValue(streams([bytes("He builds "), bytes("web apps.")]));
+    server.mockResolvedValue(
+      streams([
+        bytes('{"type":"text","text":"He builds "}\n'),
+        bytes('{"type":"text","text":"web apps."}\n'),
+      ]),
+    );
     const { reply, seen } = ask();
     expect(await reply).toBe("He builds web apps.");
     expect(seen).toEqual(["He builds ", "He builds web apps."]);
@@ -40,9 +45,30 @@ describe("askMaria", () => {
   });
 
   it("puts a character back together when it arrives in two pieces", async () => {
-    const pound = bytes("£");
-    server.mockResolvedValue(streams([pound.slice(0, 1), pound.slice(1)]));
+    const line = bytes('{"type":"text","text":"£"}\n');
+    server.mockResolvedValue(streams([line.slice(0, 24), line.slice(24)]));
     expect(await ask().reply).toBe("£");
+  });
+
+  it("hands over a notice when Maria sends a message, without putting it in the reply", async () => {
+    const notices: { status: string; message: string }[] = [];
+    server.mockResolvedValue(
+      streams([
+        bytes('{"type":"notice","status":"sending","message":"Sending your message to Ryan…"}\n'),
+        bytes('{"type":"notice","status":"sent","message":"Thanks — your message is on its way."}\n'),
+        bytes('{"type":"text","text":"I\'ve sent that."}\n'),
+      ]),
+    );
+    const reply = await askMaria(messages, {
+      signal: new AbortController().signal,
+      onText: () => {},
+      onNotice: (notice) => notices.push(notice),
+    });
+    expect(reply).toBe("I've sent that.");
+    expect(notices).toEqual([
+      { status: "sending", message: "Sending your message to Ryan…" },
+      { status: "sent", message: "Thanks — your message is on its way." },
+    ]);
   });
 
   it("passes on what the server says went wrong", async () => {
@@ -52,7 +78,7 @@ describe("askMaria", () => {
 
   it.each([
     ["the visitor is offline", () => server.mockRejectedValue(new TypeError("Failed to fetch"))],
-    ["the connection breaks in the middle", () => server.mockResolvedValue(streams([bytes("He")], true))],
+    ["the connection breaks in the middle", () => server.mockResolvedValue(streams([bytes('{"type":"text","text":"He"}\n')], true))],
     ["the host answers with its own error page", () => server.mockResolvedValue(new Response("<h1>504</h1>", { status: 504 }))],
   ])("has words of its own when %s", async (_name, arrange) => {
     arrange();

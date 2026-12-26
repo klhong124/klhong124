@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Markdown, { type Components } from "react-markdown";
 import { components as prose } from "@/mdx-components";
+import type { ChatNotice } from "@/lib/maria/reply";
 import type { Exchange } from "./use-maria-chat";
 
 const LINK = "text-fg underline decoration-accent/60 underline-offset-4 hover:decoration-accent";
@@ -46,8 +47,8 @@ export function Introduction() {
     <div className="px-2 text-center">
       <h3 className="text-fluid-lg font-semibold">Hi, I&apos;m Maria</h3>
       <p className="mt-1 text-muted">
-        I&apos;m Ryan&apos;s personal AI assistant. Ask me about his projects, his experience, or how he works. My answers
-        come from this site, and I&apos;ll point you to Ryan for anything it doesn&apos;t cover.
+        I&apos;m Ryan&apos;s personal AI assistant. Ask me about his projects, his experience, or how he works. I can
+        also leave him a message for you, once you&apos;ve confirmed the details. My answers come from this site.
       </p>
     </div>
   );
@@ -67,11 +68,26 @@ function TypingDots() {
   );
 }
 
+function Notice({ notice }: { notice: ChatNotice }) {
+  const tone =
+    notice.status === "failed"
+      ? "border-red-400/40 bg-red-400/10"
+      : notice.status === "sent"
+        ? "border-accent/40 bg-accent/10"
+        : "border-white/15 bg-white/5 text-muted";
+  return (
+    <p role="status" className={`mr-6 rounded-2xl rounded-bl-md border px-4 py-3 ${tone}`}>
+      {notice.message}
+    </p>
+  );
+}
+
 type MessageProps = { exchange: Exchange; email: string; onRetry: () => void };
 
 /** A question, and Maria's reply, her typing, or what went wrong. */
 export function ExchangeMessages({ exchange, email, onRetry }: MessageProps) {
-  const { question, reply, status, error } = exchange;
+  const { question, status, error, parts } = exchange;
+  const hasText = parts.some((part) => part.type === "text");
 
   return (
     <>
@@ -80,16 +96,26 @@ export function ExchangeMessages({ exchange, email, onRetry }: MessageProps) {
         {question}
       </li>
 
-      {(reply || status === "waiting") && (
+      {parts.map((part, index) =>
+        part.type === "notice" ? (
+          <li key={`${exchange.id}-notice-${index}`}>
+            <Notice notice={part} />
+          </li>
+        ) : (
+          <li key={`${exchange.id}-text-${index}`}>
+            <MariaBubble>
+              <Markdown allowedElements={ALLOWED} unwrapDisallowed components={components}>
+                {part.text}
+              </Markdown>
+            </MariaBubble>
+          </li>
+        ),
+      )}
+
+      {status === "waiting" && !hasText && (
         <li>
           <MariaBubble>
-            {reply ? (
-              <Markdown allowedElements={ALLOWED} unwrapDisallowed components={components}>
-                {reply}
-              </Markdown>
-            ) : (
-              <TypingDots />
-            )}
+            <TypingDots />
           </MariaBubble>
         </li>
       )}

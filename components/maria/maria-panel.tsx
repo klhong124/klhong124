@@ -16,7 +16,7 @@ const STARTERS = [
   "What does Ryan do?",
   "What's his experience with Next.js?",
   "How does he use AI in his work?",
-  "How can I contact him?",
+  "Can you leave Ryan a message for me?",
 ];
 
 /** Enough room for a box in the corner. Anything smaller, a phone on its side included, gets a sheet. */
@@ -272,7 +272,8 @@ export default function MariaPanel({ chat, email, onClose }: PanelProps) {
             {`${question.length} of ${MAX_MESSAGE_LENGTH} characters. Please shorten your question.`}
           </p>
           <p className="mt-2 px-1 text-fluid-xs text-muted">
-            Maria is an AI and can be wrong. Messages are sent to Anthropic, who run the model.
+            Maria is an AI and can be wrong. Chat messages go to Anthropic, who run the model. If she
+            leaves Ryan a note for you, it is delivered the same way as the contact form.
           </p>
         </div>
       </div>
