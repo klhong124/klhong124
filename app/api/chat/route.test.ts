@@ -1,8 +1,24 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CONTACT_SUCCESS_MESSAGE } from "@/lib/contact/state";
 import { RATE_LIMITS } from "@/lib/maria/limits";
+import { CONTACT_MCP_RATE_LIMITS } from "@/lib/mcp/limits";
+
+const send = vi.fn();
+
+vi.mock("resend", () => ({
+  Resend: class {
+    emails = { send };
+  },
+}));
 
 const KEY = "sk-ant-test-key";
 const QUESTION = "What does Ryan do?";
+const DRAFT = {
+  name: "Alex Rivera",
+  email: "alex@example.com",
+  message: "I would like to talk about a frontend role in London.",
+  confirmed: true as const,
+};
 
 type Event = { type: string; [field: string]: unknown };
 
@@ -12,6 +28,15 @@ const text = (value: string): Event => ({
   delta: { type: "text_delta", text: value },
 });
 const stop = (reason: string): Event => ({ type: "message_delta", delta: { stop_reason: reason }, usage: {} });
+const toolUse = (id: string, name: string, input: unknown): Event[] => [
+  { type: "content_block_start", index: 0, content_block: { type: "tool_use", id, name, input: {} } },
+  {
+    type: "content_block_delta",
+    index: 0,
+    delta: { type: "input_json_delta", partial_json: JSON.stringify(input) },
+  },
+  { type: "content_block_stop", index: 0 },
+];
 
 /** What Claude sends back, as the SDK receives it. */
 const claudeSays = (...events: Event[]) =>
@@ -38,7 +63,24 @@ function ask(body: unknown = { messages: [{ role: "user", content: QUESTION }] }
 }
 
 const errorOf = async (response: Response) => (await response.json()).error as { code: string; message: string };
-const sentToClaude = () => JSON.parse(String(claude.mock.calls[0][1]?.body));
+const sentToClaude = (call = 0) => JSON.parse(String(claude.mock.calls[call][1]?.body));
+
+type ChatEvent = { type: "text"; text: string } | { type: "notice"; status: string; message: string };
+
+/** The chat stream is newline-delimited JSON so notices can travel with the reply. */
+async function readChat(response: Response) {
+  const raw = await response.text();
+  const events = raw
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => JSON.parse(line) as ChatEvent);
+  return {
+    events,
+    text: events.filter((event) => event.type === "text").map((event) => event.text).join(""),
+    notices: events.filter((event) => event.type === "notice"),
+  };
+}
 
 beforeEach(async () => {
   vi.resetModules();
@@ -46,6 +88,8 @@ beforeEach(async () => {
   vi.stubEnv("ANTHROPIC_API_KEY", KEY);
   vi.stubEnv("ANTHROPIC_MODEL", undefined);
   vi.stubEnv("ANTHROPIC_BASE_URL", undefined);
+  vi.stubEnv("RESEND_API_KEY", "re_test_key");
+  send.mockReset().mockResolvedValue({ data: { id: "email_1" }, error: null });
   claude.mockReset().mockImplementation(async () => claudeSays(text("He builds "), text("web apps."), stop("end_turn")));
   logged.mockClear();
   ({ POST } = await import("./route"));
@@ -57,23 +101,24 @@ afterEach(() => {
 });
 
 describe("a question", () => {
-  it("streams the reply as plain text that nothing on the way should cache", async () => {
+  it("streams the reply as the words arrive, and nothing on the way should cache it", async () => {
     const response = await ask();
     expect(response.status).toBe(200);
-    expect(response.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
+    expect(response.headers.get("Content-Type")).toContain("ndjson");
     expect(response.headers.get("Cache-Control")).toContain("no-store");
-    expect(await response.text()).toBe("He builds web apps.");
+    expect((await readChat(response)).text).toBe("He builds web apps.");
   });
 
-  it("goes to Claude with the portfolio, and with nothing the model would refuse", async () => {
+  it("goes to Claude with the portfolio, the Contact MCP tools, and nothing the model would refuse", async () => {
     await ask();
     const [url, init] = claude.mock.calls[0];
     expect(String(url)).toBe("https://api.anthropic.com/v1/messages");
     expect(new Headers(init?.headers).get("authorization")).toBe(`Bearer ${KEY}`);
 
-    const { system, ...body } = sentToClaude();
+    const { system, tools, ...body } = sentToClaude();
     expect(system[0].text).toContain("You are Maria");
     expect(system[0].cache_control).toEqual({ type: "ephemeral" });
+    expect(tools.map((tool: { name: string }) => tool.name).sort()).toEqual(["get_contact_details", "leave_message"]);
     // The whole body, so a sampling parameter, a thinking budget or a prefill can't slip in.
     expect(body).toEqual({
       model: "claude-haiku-5-5",
@@ -97,37 +142,37 @@ describe("a question", () => {
         stop("end_turn"),
       ),
     );
-    expect(await (await ask()).text()).toBe("He builds web apps.");
+    expect((await readChat(await ask())).text).toBe("He builds web apps.");
   });
 });
 
 describe("a reply that doesn't finish", () => {
   it("declines politely when Claude refuses", async () => {
     claude.mockResolvedValue(claudeSays(stop("refusal")));
-    expect(await (await ask()).text()).toMatch(/^Sorry, I can't help with that/);
+    expect((await readChat(await ask())).text).toMatch(/^Sorry, I can't help with that/);
   });
 
   it("says so when it runs out of room", async () => {
     claude.mockResolvedValue(claudeSays(text("He has worked on"), stop("max_tokens")));
-    expect(await (await ask()).text()).toMatch(/^He has worked on\n\n.+/);
+    expect((await readChat(await ask())).text).toMatch(/^He has worked on\n\n.+/);
   });
 
   it("never leaves the visitor with an empty bubble", async () => {
     claude.mockResolvedValue(claudeSays(stop("end_turn")));
-    expect(await (await ask()).text()).toMatch(/\w/);
+    expect((await readChat(await ask())).text).toMatch(/\w/);
   });
 
   it("breaks the stream when Claude's breaks, so the browser can offer another try", async () => {
     claude.mockResolvedValue(
       claudeSays(text("He builds"), { type: "error", error: { type: "overloaded_error", message: "Overloaded" } }),
     );
-    await expect((await ask()).text()).rejects.toThrow();
+    await expect(readChat(await ask())).rejects.toThrow();
     expect(logged).toHaveBeenCalled();
   });
 
   it("breaks the stream when Claude's just stops", async () => {
     claude.mockResolvedValue(claudeSays(text("He builds")));
-    await expect((await ask()).text()).rejects.toThrow();
+    await expect(readChat(await ask())).rejects.toThrow();
   });
 
   it("hangs up on Claude when the visitor leaves", async () => {
@@ -230,5 +275,127 @@ describe("trouble at Claude's end", () => {
     expect(log).toContain("401");
     expect(log).not.toContain(KEY);
     expect(log).not.toContain(QUESTION);
+  });
+});
+
+describe("leaving a message", () => {
+  const confirmAndSend = {
+    messages: [
+      { role: "user", content: "Please tell Ryan I'm Alex, alex@example.com, about a frontend role in London." },
+      {
+        role: "assistant",
+        content:
+          "I'll send this to Ryan: Alex Rivera, alex@example.com, “I would like to talk about a frontend role in London.” Shall I send it?",
+      },
+      { role: "user", content: "Yes, please send it." },
+    ],
+  };
+
+  it("runs leave_message after confirmation, then streams Maria's follow-up", async () => {
+    claude
+      .mockImplementationOnce(async () =>
+        claudeSays(text("Sending that now."), ...toolUse("toolu_1", "leave_message", DRAFT), stop("tool_use")),
+      )
+      .mockImplementationOnce(async () => claudeSays(text("I've sent your message to Ryan."), stop("end_turn")));
+
+    const response = await ask(confirmAndSend);
+    expect(response.status).toBe(200);
+    const chat = await readChat(response);
+    expect(chat.text).toContain("Sending that now.");
+    expect(chat.text).toContain("I've sent your message to Ryan.");
+    expect(chat.notices).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ status: "sending" }),
+        expect.objectContaining({ status: "sent", message: CONTACT_SUCCESS_MESSAGE }),
+      ]),
+    );
+    expect(send).toHaveBeenCalledOnce();
+
+    const followUp = sentToClaude(1);
+    expect(followUp.messages.at(-2)).toMatchObject({
+      role: "assistant",
+      content: expect.arrayContaining([expect.objectContaining({ type: "tool_use", name: "leave_message" })]),
+    });
+    expect(followUp.messages.at(-1)).toMatchObject({
+      role: "user",
+      content: [expect.objectContaining({ type: "tool_result", tool_use_id: "toolu_1" })],
+    });
+    expect(followUp).not.toHaveProperty("temperature");
+    expect(followUp).not.toHaveProperty("top_p");
+    expect(followUp).not.toHaveProperty("top_k");
+  });
+
+  it("does not email Ryan when the tool call is not confirmed", async () => {
+    claude
+      .mockImplementationOnce(async () =>
+        claudeSays(...toolUse("toolu_1", "leave_message", { ...DRAFT, confirmed: false }), stop("tool_use")),
+      )
+      .mockImplementationOnce(async () =>
+        claudeSays(text("Please confirm the name, email and message before I send it."), stop("end_turn")),
+      );
+
+    const chat = await readChat(await ask(confirmAndSend));
+    expect(send).not.toHaveBeenCalled();
+    expect(chat.notices.some((notice) => notice.status === "failed")).toBe(true);
+    expect(chat.text).toMatch(/confirm/i);
+  });
+
+  it("surfaces a validation error without sending", async () => {
+    claude
+      .mockImplementationOnce(async () =>
+        claudeSays(...toolUse("toolu_1", "leave_message", { ...DRAFT, message: "Hi" }), stop("tool_use")),
+      )
+      .mockImplementationOnce(async () =>
+        claudeSays(text("That note is a bit short. Could you add a little more detail?"), stop("end_turn")),
+      );
+
+    const chat = await readChat(await ask(confirmAndSend));
+    expect(send).not.toHaveBeenCalled();
+    expect(chat.notices).toEqual(
+      expect.arrayContaining([expect.objectContaining({ status: "failed", message: expect.stringMatching(/20/) })]),
+    );
+  });
+
+  it("surfaces a send rate limit without emailing again", async () => {
+    claude.mockImplementation(async (_url, init) => {
+      const body = JSON.parse(String(init?.body));
+      const last = body.messages.at(-1);
+      if (last?.role === "user" && Array.isArray(last.content)) {
+        return claudeSays(text("Done."), stop("end_turn"));
+      }
+      return claudeSays(...toolUse("toolu_1", "leave_message", DRAFT), stop("tool_use"));
+    });
+
+    for (let sent = 0; sent < CONTACT_MCP_RATE_LIMITS.perMinute; sent++) {
+      const chat = await readChat(await ask(confirmAndSend, { "x-real-ip": "203.0.113.40" }));
+      expect(chat.notices.some((notice) => notice.status === "sent")).toBe(true);
+    }
+
+    send.mockClear();
+    const blocked = await readChat(await ask(confirmAndSend, { "x-real-ip": "203.0.113.40" }));
+    expect(send).not.toHaveBeenCalled();
+    expect(blocked.notices).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ status: "failed", message: expect.stringMatching(/try again/i) }),
+      ]),
+    );
+  });
+
+  it("surfaces a delivery failure and still lets Maria answer", async () => {
+    vi.stubEnv("RESEND_API_KEY", "");
+    claude
+      .mockImplementationOnce(async () => claudeSays(...toolUse("toolu_1", "leave_message", DRAFT), stop("tool_use")))
+      .mockImplementationOnce(async () =>
+        claudeSays(text("That didn't send. You can email Ryan at hello@ryankwan.dev."), stop("end_turn")),
+      );
+
+    const chat = await readChat(await ask(confirmAndSend));
+    expect(send).not.toHaveBeenCalled();
+    expect(chat.notices).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ status: "failed", message: expect.stringContaining("hello@ryankwan.dev") }),
+      ]),
+    );
+    expect(chat.text).toContain("hello@ryankwan.dev");
   });
 });

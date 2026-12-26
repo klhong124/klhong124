@@ -21,7 +21,13 @@ Without the key she says she isn't available and points to the contact form.
 
 The whole portfolio fits in one prompt (about 38,000 characters), so there is no search step to get wrong.
 
-She doesn't know that Ryan is open to work. That line is only in `components/sections/contact.tsx`, not in the content modules, so she sends questions about availability to the contact form.
+She doesn't know that Ryan is open to work. That line is only in `components/sections/contact.tsx`, not in the content modules, so she offers to leave him a message, or points to the contact form.
+
+## Leaving a message
+
+Maria can leave Ryan a message for the visitor. She uses the same Contact MCP tools as `/mcp`: `get_contact_details` and `leave_message`. The definitions and the executor live in `lib/mcp/contact-tools.ts`, so validation, the confirmation flag, the send rate limits and the Resend path stay one implementation.
+
+She collects a name, an email and a message, shows the draft, and calls `leave_message` only after the visitor confirms. The chat stream is newline-delimited JSON: Maria's words as they arrive, and a notice when a send starts, succeeds or fails.
 
 ## What stops abuse
 
@@ -33,7 +39,8 @@ She doesn't know that Ryan is open to work. That line is only in `components/sec
 
 ## Privacy
 
-- Messages go to Anthropic to be answered. The panel says so.
+- Chat messages go to Anthropic to be answered. The panel says so.
+- A note Maria leaves for Ryan goes through Resend, the same as the contact form. The panel says that too.
 - This site doesn't store or log them. Server logs hold the error and its request ID only.
 - The chat lives in the page's memory. A reload forgets it.
 - `ph-no-capture` keeps the panel out of PostHog.

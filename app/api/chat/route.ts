@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { MessageStreamEvent, StopReason } from "@anthropic-ai/sdk/resources/messages";
 import { RATE_LIMITS } from "@/lib/maria/limits";
 import { createRateLimiter } from "@/lib/maria/rate-limit";
+import { encodeChatEvent, startMariaReply } from "@/lib/maria/reply";
 import { getVisitorId, isSameOrigin, parseChatRequest } from "@/lib/maria/request";
 import { getSystemPrompt } from "@/lib/maria/system-prompt";
 
@@ -10,39 +10,11 @@ export const maxDuration = 60;
 
 const DEFAULT_MODEL = "claude-haiku-5-5";
 
-/** Room for a short answer and for the thinking before it, which counts too. */
-const MAX_TOKENS = 2_048;
-
 const limiter = createRateLimiter(RATE_LIMITS);
 
-/** Errors are JSON with a message for the visitor. A reply is plain text, so the status tells them apart. */
+/** Errors are JSON with a message for the visitor. A reply is NDJSON, so the status tells them apart. */
 function fail(status: number, code: string, message: string, headers?: Record<string, string>) {
   return Response.json({ error: { code, message } }, { status, headers: { "Cache-Control": "no-store", ...headers } });
-}
-
-/** The text of Claude's reply as it arrives, ending with a line of explanation if it was cut short. */
-async function* readReply(events: AsyncIterable<MessageStreamEvent>): AsyncGenerator<string> {
-  let answered = false;
-  let stopReason: StopReason | null = null;
-
-  for await (const event of events) {
-    if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
-      answered ||= event.delta.text.trim() !== "";
-      yield event.delta.text;
-    } else if (event.type === "message_delta") {
-      stopReason = event.delta.stop_reason;
-    }
-  }
-
-  if (!stopReason) throw new Error("The reply ended early.");
-  const gap = answered ? "\n\n" : "";
-  if (stopReason === "refusal") {
-    yield `${gap}Sorry, I can't help with that. You can ask me about Ryan's work, or start a new chat.`;
-  } else if (!answered) {
-    yield "Sorry, I lost my words there. Could you ask that another way?";
-  } else if (stopReason === "max_tokens") {
-    yield `${gap}I ran out of room there. Ask me to go on, or about one part of it.`;
-  }
 }
 
 export async function POST(request: Request) {
@@ -62,7 +34,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const limit = limiter.check(getVisitorId(request.headers));
+  const visitor = getVisitorId(request.headers);
+  const limit = limiter.check(visitor);
   if (!limit.ok) {
     return fail(
       429,
@@ -80,40 +53,33 @@ export async function POST(request: Request) {
   try {
     // The timeout covers the wait for the first byte. `maxDuration` covers the rest.
     const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 20_000 });
-    // No sampling parameters, thinking budget or effort: the current models reject
-    // some of them, and leaving them out lets ANTHROPIC_MODEL name any model.
-    const events = await client.messages.create(
-      {
-        model: process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL,
-        max_tokens: MAX_TOKENS,
-        // The prompt is the same for everyone, so all but the first question read it from the cache.
-        system: [{ type: "text", text: await getSystemPrompt(), cache_control: { type: "ephemeral" } }],
-        messages: chat.messages,
-        stream: true,
-      },
-      { signal: request.signal },
-    );
-
-    const reply = readReply(events);
+    const reply = await startMariaReply({
+      client,
+      model: process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL,
+      system: await getSystemPrompt(),
+      messages: chat.messages,
+      visitor,
+      signal: request.signal,
+    });
     const encoder = new TextEncoder();
     const body = new ReadableStream<Uint8Array>({
       async pull(controller) {
         try {
-          const { done, value } = await reply.next();
+          const { done, value } = await reply.events.next();
           if (done) controller.close();
-          else controller.enqueue(encoder.encode(value));
+          else controller.enqueue(encoder.encode(encodeChatEvent(value)));
         } catch (error) {
           if (!request.signal.aborted) logFailure(error);
           controller.error(error);
         }
       },
       // The visitor closed the page or started a new chat, so stop paying for the reply.
-      cancel: () => events.controller.abort(),
+      cancel: () => reply.abort(),
     });
 
     return new Response(body, {
       headers: {
-        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Type": "application/x-ndjson; charset=utf-8",
         "Cache-Control": "no-store, no-transform",
         "X-Content-Type-Options": "nosniff",
       },
