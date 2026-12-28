@@ -1,0 +1,3 @@
+interface:
+  display_name: "Pretty PR"
+  short_description: "A pull request the reviewer can understand without leaving the page."

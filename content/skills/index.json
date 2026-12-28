@@ -1,6 +1,6 @@
 {
   "about": "Written by `npm run sync:skills`. Edit the skills in klhong124/skills, not here.",
-  "commit": "013e12a47eb79bf5406d3d2adabb732697d1f7c3",
+  "commit": "c321f07c6b2c5f88b088ffade4e5d9f9065c3bf6",
   "skills": [
     {
       "name": "vault-memory",
@@ -10,7 +10,7 @@
     {
       "name": "ticket-to-review",
       "tagline": "From ticket to reviewed code, with nothing lost in chat.",
-      "updated": "2026-12-24"
+      "updated": "2026-12-28"
     },
     {
       "name": "pretty-report",
@@ -31,6 +31,16 @@
       "name": "skills-merger",
       "tagline": "See every skill you have on one page, and merge the ones that do the same job.",
       "updated": "2026-12-24"
+    },
+    {
+      "name": "pretty-pr",
+      "tagline": "A pull request the reviewer can understand without leaving the page.",
+      "updated": "2026-12-28"
+    },
+    {
+      "name": "create-ask-ai",
+      "tagline": "An Ask AI assistant with keys on the server and live context from read-only tools.",
+      "updated": "2026-12-28"
     },
     {
       "name": "glyph-field",

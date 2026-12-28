@@ -1,0 +1,238 @@
+/* Pretty-pr cover: a dark GitHub-style pull request, pinned and bled off the foot of the 16:9 stage. */
+
+.pp-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.pp-scene .ss-fit {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.pp-scene .ss-stage {
+  overflow: hidden;
+  background: rgb(var(--surface));
+  --gutter: 36px;
+}
+
+.pp-window {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  width: calc(100% - var(--gutter) * 2);
+  height: calc(100% - var(--gutter) + 78px);
+}
+
+.pp-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 16px 28px;
+  overflow: hidden;
+  background: #141418;
+}
+
+.pp-body-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #d7d7de;
+}
+
+.pp-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pp-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #ececf1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pp-section {
+  min-width: 0;
+}
+
+.pp-heading {
+  margin: 0 0 3px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: #c4b5fd;
+}
+
+.pp-copy,
+.pp-list {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #d7d7de;
+}
+
+.pp-list {
+  padding-left: 1.1em;
+}
+
+.pp-table {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.pp-table-head,
+.pp-table-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pp-table-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 10px;
+  font-weight: 650;
+  color: #ececf1;
+}
+
+.pp-table-head span,
+.pp-table-body > * {
+  min-width: 0;
+  padding: 5px 8px;
+}
+
+.pp-table-body > * + * {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pp-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 52px;
+  padding: 6px !important;
+  background: #101014;
+}
+
+.pp-shot-bar {
+  display: block;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(196, 181, 253, 0.45);
+}
+
+.pp-shot-grid {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+}
+
+.pp-shot[data-kind="desktop"] .pp-shot-grid {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.pp-shot[data-kind="mobile"] .pp-shot-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pp-shot-grid span {
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pp-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.pp-test-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.pp-test-row .pp-heading {
+  margin: 0;
+}
+
+.pp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #ececf1;
+}
+
+.pp-check[data-state="wait"] {
+  color: #9d9da1;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] {
+  --gutter: 16px;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-window {
+  height: calc(100% - var(--gutter) + 28px);
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-body {
+  padding: 4px 10px 16px;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-body-inner {
+  gap: 2px;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-title {
+  font-size: 11px;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-heading {
+  margin-bottom: 1px;
+  font-size: 10px;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-copy,
+.pp-scene .ss-stage[data-layout="compact"] .pp-list,
+.pp-scene .ss-stage[data-layout="compact"] .pp-check {
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-table-head span,
+.pp-scene .ss-stage[data-layout="compact"] .pp-table-body > * {
+  padding: 3px 6px;
+  font-size: 9px;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-shot {
+  height: 18px;
+  gap: 2px;
+  padding: 3px !important;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-shot-bar {
+  height: 4px;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .pp-checks {
+  gap: 4px 8px;
+}
+
+.pp-scene .ss-stage[data-layout="compact"] .ss-badge {
+  height: 16px;
+  padding: 0 7px;
+  font-size: 10px;
+}
