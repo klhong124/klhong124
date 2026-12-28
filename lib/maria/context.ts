@@ -9,7 +9,7 @@ import {
   timeline,
 } from "@/data/portfolio-content";
 import { showcaseItems } from "@/data/showcase";
-import { installAll, installSkill, recommendedSkills, skills, SKILLS_URL } from "@/data/skills";
+import { installAll, installSkill, recommendedSkills, setupScript, skills, SKILLS_URL } from "@/data/skills";
 
 type Link = { label: string; href: string };
 
@@ -113,7 +113,7 @@ export async function buildPortfolioContext(): Promise<string> {
 
   const agentSkills = join(
     "# Agent skills Ryan publishes (/skills)",
-    `Free, installable instructions for AI coding agents. Source: ${SKILLS_URL}. Install them all with \`${installAll.command}\`.`,
+    `Free, installable instructions for AI coding agents. Source: ${SKILLS_URL}. Install them all with \`${installAll.command}\`. For an environment setup script that always syncs the latest global skills in parallel, copy this from /skills:\n${setupScript}`,
     list(
       skills.map(({ name, tagline }, index) =>
         [

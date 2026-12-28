@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SpotlightCard } from "@/components/showcase/items/spotlight-card";
 import { InstallBox } from "@/components/skills/install-box";
+import { SetupScript } from "@/components/skills/setup-script";
 import { PreviewToggle } from "@/components/skills/preview-playback";
 import { SkillCover } from "@/components/skills/skill-cover";
 import { SkillName } from "@/components/skills/skill-name";
@@ -43,7 +44,7 @@ const cardGrid = "mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-
 export default function SkillsPage() {
   return (
     <div className="section-wrap py-10 md:py-16">
-      <header className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
+      <header className="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-16">
         <div>
           <h1 className="font-display text-fluid-4xl font-semibold text-fg">Skills</h1>
           <p className="mt-4 max-w-prose text-pretty text-fluid-lg text-muted">
@@ -51,11 +52,16 @@ export default function SkillsPage() {
             AI, and the components in my Showcase.
           </p>
         </div>
-        <div>
+        <div className="min-w-0">
           <InstallBox install={installAll} />
           <p className="mt-3 text-fluid-sm text-muted">
             Adds every skill on this page to your project, the recommended ones too. They work in Claude Code, Codex,
             Cursor and any other agent that reads skills.
+          </p>
+          <SetupScript className="mt-6" />
+          <p className="mt-3 text-fluid-sm text-muted">
+            Paste this into an environment setup script. It syncs the latest global skills from klhong124/skills in
+            parallel, so the rest of setup can keep going.
           </p>
         </div>
       </header>

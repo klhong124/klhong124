@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { caseStudies, principles, profile, publishedCaseStudies, stackGroups, timeline } from "@/data/portfolio-content";
 import { showcaseItems } from "@/data/showcase";
-import { recommendedSkills, skills } from "@/data/skills";
+import { recommendedSkills, setupScript, skills } from "@/data/skills";
 import nextConfig from "@/next.config.mjs";
 import { buildPortfolioContext, readNotes } from "./context";
 import { buildSystemPrompt } from "./system-prompt";
@@ -72,6 +72,7 @@ describe("Maria's portfolio context", () => {
       if (credit) expect(context).toContain(`based on ${credit.work} by ${credit.author}`);
     }
     for (const { name, author } of recommendedSkills) expect(context).toContain(`${name} by ${author}`);
+    expect(context).toContain(setupScript);
   });
 
   it("leaves out what is only for the code: to-do comments, image paths and agent prompts", () => {
