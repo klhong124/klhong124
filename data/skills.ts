@@ -41,6 +41,15 @@ export const installAll: Install = {
   prompt: `Install every skill from ${SKILLS_URL}`,
 };
 
+/**
+ * Environment setup snippet. Copied verbatim from the published script so a
+ * visitor pasting it into a setup file gets the same commands, comments and
+ * spacing.
+ */
+export const setupScript = `#  Always sync latest global skills from klhong124/skills in parallel
+(npx -y github:${REPOSITORY} -g) > /tmp/setup-skills.log 2>&1 \\
+  || echo "skills sync failed" &`;
+
 export const installSkill = (name: string): Install => ({
   command: `npx skills@latest add ${REPOSITORY} --skill ${name}`,
   prompt: `Install the ${name} skill from ${SKILLS_URL}, then read its SKILL.md and follow it.`,

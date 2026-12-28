@@ -9,7 +9,7 @@ import { readSkillFiles } from "@/lib/skill-files";
 import { generateStaticParams as pageParams } from "@/app/skills/[name]/page";
 import nextConfig from "@/next.config.mjs";
 import { getShowcaseItem, showcaseItems } from "./showcase";
-import { recommendedSkills, skillPages, skills, workflowSkills } from "./skills";
+import { recommendedSkills, setupScript, skillPages, skills, workflowSkills } from "./skills";
 
 const names = skills.map(({ name }) => name);
 const read = (...file: string[]) => readFileSync(path.join(process.cwd(), ...file), "utf8");
@@ -63,6 +63,16 @@ describe("skills", () => {
       destination: "/skills/pretty-report",
       permanent: true,
     });
+  });
+
+  it("keeps the setup script visitors copy exactly as written", () => {
+    expect(setupScript).toBe(
+      [
+        "#  Always sync latest global skills from klhong124/skills in parallel",
+        "(npx -y github:klhong124/skills -g) > /tmp/setup-skills.log 2>&1 \\",
+        '  || echo "skills sync failed" &',
+      ].join("\n"),
+    );
   });
 
   it("links recommended skills at a fixed version, credits them and holds no copy", () => {
