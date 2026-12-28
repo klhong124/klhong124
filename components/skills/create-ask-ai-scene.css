@@ -1,0 +1,238 @@
+/* Create-ask-ai cover: a floating Ask AI card, pinned and bled off the foot of the 16:9 stage. */
+
+.aa-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.aa-scene .ss-fit {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.aa-scene .ss-stage {
+  overflow: hidden;
+  background: rgb(var(--surface));
+  --gutter: 36px;
+}
+
+.aa-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.aa-card {
+  position: absolute;
+  top: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100% - var(--gutter) * 2));
+  height: calc(100% - var(--gutter) * 2);
+  overflow: hidden;
+  background: #16161b;
+}
+
+.aa-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.aa-mark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #c4b5fd, #8b5cf6);
+}
+
+.aa-name {
+  font-size: 13px;
+  font-weight: 650;
+  color: #ececf1;
+}
+
+.aa-sub {
+  min-width: 0;
+  overflow: hidden;
+  margin-left: auto;
+  font-size: 11px;
+  color: #9d9da1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aa-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.aa-thread {
+  --ss-thread-size: 12px;
+}
+
+.aa-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.aa-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, monospace;
+  font-size: 10px;
+  color: #9d9da1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aa-tool[data-on] {
+  color: #ececf1;
+  background: rgba(167, 139, 250, 0.14);
+}
+
+.aa-reply {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #d7d7de;
+}
+
+.aa-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+}
+
+.aa-pill {
+  max-width: 100%;
+  padding: 4px 9px;
+  overflow: hidden;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 999px;
+  background: rgba(167, 139, 250, 0.12);
+  font-size: 11px;
+  line-height: 1.3;
+  color: #ececf1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aa-composer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.aa-field {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 12px;
+  color: #7a7a84;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aa-send {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 8px;
+  background: #a78bfa;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] {
+  --gutter: 16px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-card {
+  left: var(--gutter);
+  width: auto;
+  height: calc(100% - var(--gutter) * 2);
+  gap: 5px;
+  padding: 8px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-mark {
+  width: 14px;
+  height: 14px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-log {
+  gap: 3px;
+  overflow: hidden;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-tool {
+  padding: 2px 6px;
+  font-size: 9px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-reply {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  line-height: 1.3;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-pills {
+  gap: 4px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-pill {
+  padding: 3px 7px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-field {
+  padding: 5px 8px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-name {
+  font-size: 12px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-sub,
+.aa-scene .ss-stage[data-layout="compact"] .aa-reply,
+.aa-scene .ss-stage[data-layout="compact"] .aa-pill,
+.aa-scene .ss-stage[data-layout="compact"] .aa-field {
+  font-size: 10.5px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-thread {
+  --ss-thread-size: 11px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .aa-send {
+  width: 24px;
+  height: 24px;
+}
+
+.aa-scene .ss-stage[data-layout="compact"] .ss-badge {
+  height: 16px;
+  padding: 0 7px;
+  font-size: 10px;
+}

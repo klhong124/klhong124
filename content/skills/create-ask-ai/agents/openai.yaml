@@ -1,0 +1,3 @@
+interface:
+  display_name: "Create Ask AI"
+  short_description: "An Ask AI assistant with keys on the server and live context from read-only tools."

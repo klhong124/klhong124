@@ -39,6 +39,7 @@ Before your first edit, move the ticket to In Progress and comment `Picked up by
 
 1. **Wiki:** each decision goes in the page that owns the topic, as one dated line with the reason. A temporary compromise is a decision too. Create the page if there is none.
 2. **Git:** commit with the ticket's id and what changed, then push to the current branch. If that branch goes live to real users and the project's rules don't cover it, ask first. Don't open a pull request, merge, force-push or skip a hook unless the owner asks for it.
+- **PR descriptions (when opening a pull request):** include a concise **Summary** (what changed and why), **What Changed** bullets, a **Visual Preview** section with embedded screenshots directly in the PR body (e.g. a `| Desktop | Mobile |` or `| Before | After |` table covering every major UI/page change so the reviewer can see the result without opening external links; for backend-only PRs, show a brief API/check summary), and **How to Test** with the exact checks passed.
 3. **Board:** comment the commit, how you checked it and what you didn't check. Then move the ticket to In Review. If the board has no such column, leave it In Progress and say in the comment that it's ready. The owner moves it to Done, never you.
 
 More work turned up? Open a ticket for it and link it. Don't make this change bigger.

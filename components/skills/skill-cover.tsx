@@ -13,7 +13,9 @@ import {
   type SceneProps,
 } from "./component-scenes";
 import { usePreviewsPaused } from "./preview-playback";
+import { CreateAskAiScene } from "./create-ask-ai-scene";
 import { HolidayModeScene } from "./holiday-mode-scene";
+import { PrettyPrScene } from "./pretty-pr-scene";
 import { PrettyReportScene } from "./pretty-report-scene";
 import {
   BreadcrumbTrailsScene,
@@ -32,6 +34,8 @@ export const scenes: Record<string, ComponentType<SceneProps>> = {
   "holiday-mode": HolidayModeScene,
   "skills-reminder": SkillsReminderScene,
   "skills-merger": SkillsMergerScene,
+  "pretty-pr": PrettyPrScene,
+  "create-ask-ai": CreateAskAiScene,
   "glyph-field": GlyphFieldScene,
   "ink-text": InkTextScene,
   "magnetic-button": MagneticButtonScene,
